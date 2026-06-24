@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Budget Estimates - EventSense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dadff3",
+                    "tertiary-container": "#cca72f",
+                    "on-surface-variant": "#3d4949",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-dim": "#dbdad5",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-container-highest": "#e4e2dd",
+                    "surface-bright": "#fbf9f4",
+                    "secondary-fixed": "#dde2f6",
+                    "outline": "#6d7979",
+                    "on-primary-container": "#f3fffe",
+                    "primary-container": "#008282",
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "on-tertiary-container": "#4e3d00",
+                    "surface-container-high": "#eae8e3",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6ad7d7",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "inverse-surface": "#30312e",
+                    "primary-fixed": "#88f4f3",
+                    "outline-variant": "#bcc9c8",
+                    "secondary": "#585e6f",
+                    "on-surface": "#1b1c19",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "surface": "#fbf9f4",
+                    "background": "#fbf9f4",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary-fixed": "#002020",
+                    "surface-variant": "#e4e2dd",
+                    "surface-tint": "#006a6a",
+                    "surface-container": "#f0eee9",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "primary": "#006767",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f5f3ee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "base-unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["2.25rem", { "lineHeight": "2.75rem", "fontWeight": "800" }],
+                    "display-lg": ["3.75rem", { "lineHeight": "4rem", "fontWeight": "800", "letterSpacing": "-0.015em" }],
+                    "title-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }],
+                    "label-caps": ["0.75rem", { "lineHeight": "1rem", "fontWeight": "700", "letterSpacing": "0.1em" }],
+                    "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Hanken Grotesk', sans-serif; background: #fbf9f4; color: #1b1c19; }
+        #sidebar a.active { color: #006767; font-weight: 700; border-right: 4px solid #006767; background: #dadff3; }
+        .glass-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(0,0,0,0.04); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide-up { animation: slideUp 0.4s ease-out; }
+    </style>
+<script src="js/auth-guard.js"></script>
+<script src="js/api.js"></script>
+</head>
+<body class="bg-surface text-on-surface">
+<div class="flex min-h-screen">
+<aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-surface/80 backdrop-blur-xl border-r border-outline-variant/5 flex flex-col z-50">
+<nav class="flex-1 px-4 pt-20 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Event-list.html">
+<span class="material-symbols-outlined">event</span>
+<span class="font-body-md">Events</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Vendor-list.html">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-body-md">Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-r-4 border-primary bg-secondary-container/20" href="Budget-Estimates.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-body-md">Budget Estimates</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Analytics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-2 pb-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 rounded transition-colors duration-200" href="Profile.html">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-sm">account_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Profile</p>
+</div>
+</a>
+</div>
+</aside>
+<main class="ml-64 flex-1 pt-16 px-gutter pb-12">
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/5 flex items-center px-gutter z-40">
+<nav class="flex items-center text-sm gap-2 text-on-surface-variant">
+<a class="hover:text-primary" href="Dashboard.html">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-bold">Budget Estimates</span>
+</nav>
+</header>
+<div class="max-w-4xl mx-auto mt-8">
+<h1 class="font-headline-md text-headline-md mb-2">Budget Estimates</h1>
+<p class="text-on-surface-variant mb-8">Get an estimated cost breakdown for your event based on historical data.</p>
+<div class="glass-card p-8 rounded-xl animate-slide-up mb-8">
+<h2 class="font-title-md text-title-md mb-6">Event Parameters</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-label-caps text-outline mb-2" for="event-type">EVENT TYPE</label>
+<select id="event-type" class="w-full p-3 bg-surface-container-high rounded-lg border border-outline-variant/20 text-on-surface">
+<option value="Wedding">Wedding</option>
+<option value="Birthday">Birthday</option>
+<option value="Funeral">Funeral</option>
+</select>
+</div>
+<div>
+<label class="block text-label-caps text-outline mb-2" for="guest-count">GUEST COUNT</label>
+<input id="guest-count" type="number" min="1" value="100" class="w-full p-3 bg-surface-container-high rounded-lg border border-outline-variant/20 text-on-surface">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<div>
+<label class="block text-label-caps text-outline mb-2" for="location-select">LOCATION</label>
+<select id="location-select" class="w-full p-3 bg-surface-container-high rounded-lg border border-outline-variant/20 text-on-surface">
+<option value="1.5">Lagos Island / Victoria Island (Premium)</option>
+<option value="1.3">Abuja</option>
+<option value="1.2">Lagos Mainland</option>
+<option value="1.0" selected>Port Harcourt</option>
+<option value="0.8">Other / Rural</option>
+</select>
+<p class="text-[11px] text-outline-variant mt-1.5 ml-1">Adjusts cost estimates for regional pricing differences</p>
+</div>
+</div>
+<div class="mt-6 flex justify-end">
+<button id="estimate-btn" class="bg-primary text-white h-[48px] px-10 rounded-full font-semibold hover:bg-primary-container transition-all flex items-center gap-2 active:scale-95" onclick="fetchEstimate()">
+<span class="material-symbols-outlined">calculate</span>
+Calculate Estimate
+</button>
+</div>
+</div>
+<div id="results" class="hidden"></div>
+</div>
+</main>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('event_id')) {
+                document.getElementById('estimate-btn').textContent = 'Estimate for This Event';
+            }
+        });
+
+        function fetchEstimate() {
+            const btn = document.getElementById('estimate-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Calculating...';
+
+            const eventType = document.getElementById('event-type').value;
+            const guestCount = parseInt(document.getElementById('guest-count').value) || 100;
+            const locationFactor = parseFloat(document.getElementById('location-select').value) || 1.0;
+
+            apiFetch('/planner/estimate', {
+                method: 'POST',
+                body: JSON.stringify({
+                    event_type: eventType,
+                    guest_count: guestCount,
+                    location_factor: locationFactor
+                })
+            })
+                .then(data => {
+                    const container = document.getElementById('results');
+                    container.classList.remove('hidden');
+                    if (!data || data.error) {
+                        container.innerHTML = `<div class="glass-card p-8 rounded-xl animate-slide-up"><p class="text-error">${(data && data.error) || 'Failed to get estimate.'}</p></div>`;
+                        return;
+                    }
+                    const total = data.total_estimated_cost || 0;
+                    const breakdownObj = data.category_breakdown || {};
+                    const breakdown = Object.keys(breakdownObj).map(cat => ({
+                        category: cat,
+                        cost: breakdownObj[cat],
+                        percentage: total > 0 ? (breakdownObj[cat] / total) * 100 : 0
+                    }));
+                    let rows = breakdown.map(b => `
+                        <tr>
+                            <td class="p-3 border-b border-outline-variant/10">${b.category}</td>
+                            <td class="p-3 border-b border-outline-variant/10 text-right font-semibold">${formatCurrency(b.cost)}</td>
+                            <td class="p-3 border-b border-outline-variant/10 text-right">${b.percentage ? b.percentage.toFixed(1) + '%' : '—'}</td>
+                        </tr>
+                    `).join('');
+                    container.innerHTML = `
+                        <div class="glass-card p-8 rounded-xl animate-slide-up">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="font-title-md text-title-md">Estimated Breakdown</h2>
+                                <span class="text-2xl font-extrabold text-primary">${formatCurrency(total)}</span>
+                            </div>
+                            <table class="w-full">
+                                <thead><tr class="text-label-caps text-outline"><th class="p-3 text-left">Category</th><th class="p-3 text-right">Cost</th><th class="p-3 text-right">%</th></tr></thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    `;
+                })
+                .catch(() => {
+                    document.getElementById('results').innerHTML = '<div class="glass-card p-8 rounded-xl animate-slide-up"><p class="text-error">Network error. Please try again.</p></div>';
+                    document.getElementById('results').classList.remove('hidden');
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<span class="material-symbols-outlined">calculate</span> Calculate Estimate';
+                });
+        }
+
+        function formatCurrency(amount) {
+            return '\u20A6' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+    </script>
+</body></html>

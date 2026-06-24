@@ -1,0 +1,175 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Profile | EventSense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "secondary-container": "#dadff3", "tertiary-container": "#cca72f",
+        "on-surface-variant": "#3d4949", "on-tertiary-fixed-variant": "#574500",
+        "surface-dim": "#dbdad5", "tertiary-fixed": "#ffe088",
+        "surface-container-highest": "#e4e2dd", "surface-bright": "#fbf9f4",
+        "secondary-fixed": "#dde2f6", "outline": "#6d7979",
+        "on-primary-container": "#f3fffe", "primary-container": "#008282",
+        "on-secondary-fixed-variant": "#414756", "secondary-fixed-dim": "#c1c6d9",
+        "on-tertiary-container": "#4e3d00", "surface-container-high": "#eae8e3",
+        "error-container": "#ffdad6", "inverse-primary": "#6ad7d7",
+        "on-error": "#ffffff", "primary-fixed-dim": "#6ad7d7",
+        "inverse-surface": "#30312e", "primary-fixed": "#88f4f3",
+        "outline-variant": "#bcc9c8", "secondary": "#585e6f",
+        "on-surface": "#1b1c19", "tertiary-fixed-dim": "#e9c349",
+        "surface": "#fbf9f4", "background": "#fbf9f4",
+        "on-secondary-container": "#5d6273", "on-primary-fixed": "#002020",
+        "surface-variant": "#e4e2dd", "surface-tint": "#006a6a",
+        "surface-container": "#f0eee9", "inverse-on-surface": "#f2f1ec",
+        "on-tertiary": "#ffffff", "error": "#ba1a1a", "tertiary": "#735c00",
+        "on-tertiary-fixed": "#241a00", "on-secondary": "#ffffff",
+        "on-background": "#1b1c19", "on-secondary-fixed": "#151b29",
+        "on-primary-fixed-variant": "#004f4f", "primary": "#006767",
+        "on-primary": "#ffffff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "surface-container-low": "#f5f3ee"
+      },
+      borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" },
+      spacing: { "margin-desktop": "48px", "base-unit": "8px", gutter: "24px", "container-max": "1280px", "margin-mobile": "16px" },
+      fontFamily: { "headline-md": ["Hanken Grotesk"], "display-lg": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "display-lg-mobile": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "label-caps": ["Hanken Grotesk"], "headline-sm": ["Hanken Grotesk"], "currency-display": ["Hanken Grotesk"] },
+      fontSize: { "headline-md": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }], "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }], "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }], "display-lg-mobile": ["36px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.15em", fontWeight: "700" }], "headline-sm": ["24px", { lineHeight: "32px", fontWeight: "700" }], "currency-display": ["40px", { lineHeight: "48px", fontWeight: "600" }] }
+    }
+  }
+}
+</script>
+<style>
+body { background-color: #fbf9f4; font-family: 'Hanken Grotesk', sans-serif; color: #1b1c19; }
+.glass-card { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.05); }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+<script src="js/auth-guard.js"></script>
+</head>
+<body class="flex min-h-screen">
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col py-base-unit bg-surface border-r border-outline-variant/10 z-50">
+<div class="px-6 py-8">
+<a href="/"><h1 class="font-headline-sm text-headline-sm font-bold text-primary">EventSense</h1></a>
+<p class="text-[11px] font-label-caps uppercase tracking-widest text-outline mt-1">Premium Event Management</p>
+</div>
+<nav class="flex-1 flex flex-col mt-4" id="sidebar-nav"></nav>
+<div class="mt-auto border-t border-outline-variant/5 pt-4">
+<a class="flex items-center gap-3 px-6 py-4 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-all duration-200" href="#" onclick="localStorage.clear(); window.location.href='Sign-in.html';">
+<span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">logout</span>
+<span class="font-body-md text-body-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 ml-64 flex flex-col">
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-2 text-outline">
+<span class="font-label-caps text-label-caps">HOME</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-caps text-label-caps text-primary">PROFILE</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20 bg-primary-container/30 flex items-center justify-center" id="avatar-header">
+<span class="material-symbols-outlined text-primary text-lg">person</span>
+</div>
+</div>
+</header>
+<section class="mt-16 p-margin-desktop flex-1">
+<div class="w-full max-w-3xl mx-auto mb-12 text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">My Profile</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">Your account information and preferences.</p>
+</div>
+<div class="w-full max-w-3xl mx-auto glass-card rounded-lg p-10 shadow-sm relative overflow-hidden">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-tertiary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10" id="profile-content">
+<div class="flex items-center gap-6 mb-10 pb-8 border-b border-outline-variant/10">
+<div class="w-20 h-20 rounded-full bg-primary-container/30 flex items-center justify-center text-primary border-2 border-primary/10">
+<span class="material-symbols-outlined text-4xl" style="font-size: 48px;">person</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="profile-name">Loading...</h3>
+<p class="font-body-md text-body-md text-outline" id="profile-role">—</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-outline uppercase text-[11px]">Username</label>
+<p class="font-body-md text-body-md text-on-surface font-semibold" id="profile-username">—</p>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-outline uppercase text-[11px]">Email Address</label>
+<p class="font-body-md text-body-md text-on-surface font-semibold" id="profile-email">—</p>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-outline uppercase text-[11px]">Full Name</label>
+<p class="font-body-md text-body-md text-on-surface font-semibold" id="profile-fullname">—</p>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-outline uppercase text-[11px]">Account Type</label>
+<p class="font-body-md text-body-md text-on-surface font-semibold" id="profile-account-type">—</p>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-outline uppercase text-[11px]">Member Since</label>
+<p class="font-body-md text-body-md text-on-surface font-semibold" id="profile-created">—</p>
+</div>
+</div>
+</div>
+<div class="relative z-10 mt-8 pt-6 border-t border-outline-variant/10 text-center" id="profile-error" style="display:none">
+<p class="text-error font-body-md">Failed to load profile.</p>
+</div>
+</div>
+</section>
+<div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-secondary-container/10 via-surface to-surface pointer-events-none"></div>
+</main>
+<script src="js/api.js"></script>
+<script>
+var role = localStorage.getItem('role') || 'planner';
+
+var navLinks = [
+  { href: 'Dashboard.html', icon: 'dashboard', label: 'Dashboard' },
+  { href: 'Event-list.html', icon: 'event', label: 'Events' },
+  { href: 'Vendor-list.html', icon: 'storefront', label: 'Vendors', roles: ['planner'] },
+  { href: 'Budget-Estimates.html', icon: 'payments', label: 'Budget Estimates' },
+  { href: 'Analytics.html', icon: 'analytics', label: 'Analytics' },
+  { href: 'Profile.html', icon: 'account_circle', label: 'Profile', active: true }
+];
+
+var navContainer = document.getElementById('sidebar-nav');
+if (navContainer) {
+  var html = '';
+  for (var i = 0; i < navLinks.length; i++) {
+    var link = navLinks[i];
+    if (link.roles && link.roles.indexOf(role) === -1) continue;
+    var activeClass = link.active ? 'text-primary font-bold border-r-4 border-primary bg-secondary-container/30' : 'text-on-surface-variant hover:text-primary hover:bg-secondary-container/30';
+    html += '<a class="flex items-center gap-3 px-6 py-3 ' + activeClass + ' transition-all duration-200" href="' + link.href + '"><span class="material-symbols-outlined">' + link.icon + '</span><span class="font-body-md text-body-md">' + link.label + '</span></a>';
+  }
+  navContainer.innerHTML = html;
+}
+
+async function loadProfile() {
+  try {
+    var user = await apiFetch('/me');
+    document.getElementById('profile-name').textContent = user.full_name || user.username;
+    var roleDisplay = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+    document.getElementById('profile-role').textContent = roleDisplay;
+    document.getElementById('profile-username').textContent = user.username;
+    document.getElementById('profile-email').textContent = user.email;
+    document.getElementById('profile-fullname').textContent = user.full_name || '—';
+    document.getElementById('profile-account-type').textContent = roleDisplay;
+    if (user.created_at) {
+      var d = new Date(user.created_at.split('T')[0] + 'T00:00:00');
+      document.getElementById('profile-created').textContent = isNaN(d.getTime()) ? user.created_at : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+  } catch (err) {
+    document.getElementById('profile-error').style.display = 'block';
+    document.getElementById('profile-error').querySelector('p').textContent = 'Failed to load profile: ' + err.message;
+  }
+}
+
+loadProfile();
+</script>
+</body></html>

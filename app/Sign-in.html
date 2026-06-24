@@ -1,0 +1,269 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sign In | EventSense</title>
+<!-- Google Fonts: Hanken Grotesk for the premium brand feel -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary": "#585e6f",
+                    "on-tertiary-container": "#4e3d00",
+                    "error-container": "#ffdad6",
+                    "surface": "#fbf9f4",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "outline": "#6d7979",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#eae8e3",
+                    "surface-container": "#f0eee9",
+                    "on-surface": "#1b1c19",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-surface-variant": "#3d4949",
+                    "tertiary-container": "#cca72f",
+                    "surface-tint": "#006a6a",
+                    "primary-container": "#008282",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-error-container": "#93000a",
+                    "primary": "#006767",
+                    "secondary-fixed": "#dde2f6",
+                    "surface-container-low": "#f5f3ee",
+                    "outline-variant": "#bcc9c8",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#88f4f3",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fbf9f4",
+                    "on-primary-fixed": "#002020",
+                    "on-tertiary-fixed": "#241a00",
+                    "tertiary": "#735c00",
+                    "inverse-primary": "#6ad7d7",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "background": "#fbf9f4",
+                    "secondary-container": "#dadff3",
+                    "surface-variant": "#e4e2dd",
+                    "inverse-surface": "#30312e",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-primary-container": "#f3fffe",
+                    "surface-dim": "#dbdad5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-focus-ring:focus {
+            outline: none;
+            border-color: #006767;
+            box-shadow: 0 0 0 1px #006767;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col">
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-fixed/20 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-tertiary-fixed/10 blur-[100px] rounded-full"></div>
+</div>
+<!-- Main Content Shell -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-0 py-16">
+<div class="w-full max-w-[480px] space-y-8">
+<!-- Branding Header -->
+<div class="text-center space-y-2">
+<a href="/"><h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter">EventSense</h1></a>
+<p class="font-body-lg text-on-surface-variant">Elevated Event Intelligence</p>
+</div>
+<!-- Sign In Card -->
+<div class="glass-card p-8 md:p-12 rounded-lg shadow-sm">
+<div class="mb-8">
+<h2 class="font-headline-md text-on-surface">Welcome back</h2>
+<p class="text-on-surface-variant font-body-md">Please enter your details to sign in.</p>
+</div>
+<form action="#" class="space-y-6" id="signin-form">
+<div id="signin-error" class="font-body-md text-error text-center"></div>
+<!-- Email Field -->
+<div class="space-y-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant block uppercase" for="email">Username</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">person</span>
+                                <input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border border-outline-variant/30 rounded-DEFAULT font-body-md transition-all input-focus-ring" id="email" name="email" placeholder="alice_planner" required="" type="text">
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase" for="password">Password</label>
+<a class="font-label-caps text-label-caps text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-container-low border border-outline-variant/30 rounded-DEFAULT font-body-md transition-all input-focus-ring" id="password" name="password" placeholder="••••••••" required="" type="password">
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="pw-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-primary text-on-primary font-body-md font-bold py-4 rounded-full hover:opacity-90 active:scale-95 transition-all duration-200 shadow-sm flex items-center justify-center gap-2 group" type="submit">
+                        Sign In
+                        <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Demo Login Buttons -->
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest text-xs text-center mb-3">Demo Login</p>
+<div class="flex justify-center gap-3 flex-wrap">
+<button onclick="demoLogin('demo_planner')" class="text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">Try as Planner</button>
+<button onclick="demoLogin('demo_client')" class="text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">Try as Client</button>
+<button onclick="demoLogin('demo_vendor')" class="text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">Try as Vendor</button>
+</div>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="text-center">
+<p class="text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="text-primary font-bold hover:underline decoration-primary/30 transition-all" href="Sign-Up.html">Sign up</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Page Footer -->
+<footer class="w-full py-8 text-center px-margin-mobile border-t border-outline-variant/10">
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest"><p data-pm-slice="1 1 []">© 2026 EventSense. A product of Marka Event Fulfillment.</p></p>
+</footer>
+<!-- Image Asset (Conceptual Decorative) -->
+<div class="hidden lg:block fixed right-0 top-0 bottom-0 w-1/3">
+<div class="w-full h-full relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A sophisticated, high-end Nigerian wedding reception hall with warm golden-hour lighting, soft cream linens, and lush green floral arrangements. The atmosphere is elegant and serene, captured with a shallow depth of field to emphasize a premium hospitality feel, featuring blurred figures in the background dressed in vibrant traditional attire." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCkIc3Wk0AnYMsf_0eU0mnoo34WZPKWA7hMxAyMDZRuhIjpSWq_WcecNiT51zQqRwfWG_c-zMKjrxGiIZDnqDUz-fmbDSIgiCgSi3QQg63oqfonmKc1A_jT8gaN_HzA6VL4wzodqrQ7A38xWKoiUCS2n1eGflF-nrSQJYLOFZHXKkfbU5fIUrGA6SyM70oPcw8IjkXm_kb5jUPXH0ISDL0LB22TigjnLegBqQuokLB1x6Lg24u2Pw7fWpWLp3tz9Q6MlYsHAiO4NNbY&quot;);"></div>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-surface"></div>
+</div>
+</div>
+<script>
+        function togglePassword() {
+            const pwInput = document.getElementById('password');
+            const pwIcon = document.getElementById('pw-icon');
+            if (pwInput.type === 'password') {
+                pwInput.type = 'text';
+                pwIcon.textContent = 'visibility_off';
+            } else {
+                pwInput.type = 'password';
+                pwIcon.textContent = 'visibility';
+            }
+        }
+
+        document.getElementById('signin-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('signin-error');
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            errorDiv.textContent = '';
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append('username', email);
+                formData.append('password', password);
+
+                const res = await fetch('/signin', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formData });
+                if (!res.ok) {
+                    if (res.status === 401) { errorDiv.textContent = 'Invalid email or password.'; }
+                    else { errorDiv.textContent = 'An error occurred. Please try again.'; }
+                    btn.disabled = false;
+                    return;
+                }
+                const data = await res.json();
+                // MVP note: httpOnly cookies would be more secure for production
+                localStorage.setItem('access_token', data.access_token);
+                localStorage.setItem('role', data.role);
+                if (data.role === 'client') { window.location.href = 'Client-Dashboard.html'; }
+                else if (data.role === 'vendor') { window.location.href = 'Vendor-Dashboard.html'; }
+                else { window.location.href = 'Dashboard.html'; }
+            } catch (err) {
+                errorDiv.textContent = 'Network error. Please try again.';
+                btn.disabled = false;
+            }
+        });
+
+        async function demoLogin(username) {
+            const errorDiv = document.getElementById('signin-error');
+            errorDiv.textContent = '';
+            try {
+                const formData = new URLSearchParams();
+                formData.append('username', username);
+                formData.append('password', 'demo123');
+                const res = await fetch('/signin', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formData });
+                if (!res.ok) { errorDiv.textContent = 'Demo account not found. Run seed script.'; return; }
+                const data = await res.json();
+                localStorage.setItem('access_token', data.access_token);
+                localStorage.setItem('role', data.role);
+                if (data.role === 'client') { window.location.href = 'Client-Dashboard.html'; }
+                else if (data.role === 'vendor') { window.location.href = 'Vendor-Dashboard.html'; }
+                else { window.location.href = 'Dashboard.html'; }
+            } catch (err) {
+                errorDiv.textContent = 'Network error.';
+            }
+        }
+    </script>
+
+
+</body></html>

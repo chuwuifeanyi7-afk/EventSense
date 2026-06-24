@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EventSense — Elevated Event Intelligence</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary": "#585e6f",
+                    "on-tertiary-container": "#4e3d00",
+                    "error-container": "#ffdad6",
+                    "surface": "#fbf9f4",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "outline": "#6d7979",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#eae8e3",
+                    "surface-container": "#f0eee9",
+                    "on-surface": "#1b1c19",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-surface-variant": "#3d4949",
+                    "tertiary-container": "#cca72f",
+                    "surface-tint": "#006a6a",
+                    "primary-container": "#008282",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-error-container": "#93000a",
+                    "primary": "#006767",
+                    "secondary-fixed": "#dde2f6",
+                    "surface-container-low": "#f5f3ee",
+                    "outline-variant": "#bcc9c8",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#88f4f3",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fbf9f4",
+                    "on-primary-fixed": "#002020",
+                    "on-tertiary-fixed": "#241a00",
+                    "tertiary": "#735c00",
+                    "inverse-primary": "#6ad7d7",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "background": "#fbf9f4",
+                    "secondary-container": "#dadff3",
+                    "surface-variant": "#e4e2dd",
+                    "inverse-surface": "#30312e",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-primary-container": "#f3fffe",
+                    "surface-dim": "#dbdad5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .micro-border {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        body {
+            background-color: #F9F7F2;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background">
+<!-- TopNavBar (Shared Component) -->
+<nav class="w-full sticky top-0 z-50 bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<!-- Brand Logo -->
+<a href="/"><div class="font-display-lg text-display-lg tracking-tighter text-primary dark:text-primary-fixed">
+                EventSense</div></a>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+                    <a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1" href="Dashboard.html">Dashboard</a>
+                    
+
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="Pricing.html">Pricing</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="Insight-Moments.html">Insight Moments</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="Value-proposition.html">Value Proposition</a>
+</div>
+<!-- Primary Action -->
+<a href="Sign-Up.html"><button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:opacity-80 transition-opacity active:scale-95 duration-200">
+                Launch app
+            </button></a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-16 md:pt-32 md:pb-24">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<span class="inline-block font-label-caps text-label-caps text-primary tracking-[0.15em] mb-4">
+                    EVENT PLANNING, REIMAGINED
+                </span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-on-surface">
+                    A New Standard in <br class="hidden md:block"> Event Budgeting
+                </h1>
+<p class="max-w-2xl mx-auto font-body-lg text-body-lg text-on-surface-variant mb-12">
+                    Transform complex spreadsheets into actionable financial clarity. Empowering planners with data-driven decisions for Nigeria's most prestigious celebrations.
+                </p>
+<!-- Hero Image & Glassmorphic Stat -->
+<div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden shadow-2xl group">
+<div class="absolute inset-0 bg-primary/10 mix-blend-multiply transition-opacity group-hover:opacity-0 pointer-events-none"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="A luxurious Nigerian wedding reception held in a grand ballroom with warm, golden hour lighting. The scene features elegant table settings, vibrant floral arrangements, and guests in sophisticated traditional attire, all captured with a soft-focus depth of field that emphasizes the warm, celebratory atmosphere of a premium event." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCm20WBEF9frX2f0g3Bdi86J4F6_yO2yRY2fIzPb5tXFqoz4Nnkb7-pC_HYOwI0Ij1GPOI056HcIu8pflBsBEVpCQedvZUmcIrXw6_zbU16xrHyyaVaoH4aGgDe1_EJgRpjUaMoxUrWTIhOwm8Uz8G2vBtFlFUI2rmeBTNpFrxMKidtTcM8MEXRrE2KSrsF-D71bLNxdegqmCWmpDJbKAEBwCuC0cHINLfIKS4TJeJFRFEXbnUIwPAcPJCcejPu6kYPZQdV4V8ArQh_&quot;);"></div>
+<!-- Floating Glassmorphic Card -->
+<div class="absolute bottom-8 left-8 md:bottom-12 md:left-12 glass-card p-6 md:p-8 rounded-lg max-w-sm">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-2">LIVE FINANCIAL TRACKING</div>
+<div class="flex items-center gap-4">
+<span class="font-currency-display text-[32px] md:text-currency-display text-on-surface">
+                                ₦2,400,000
+                            </span>
+<div class="flex items-center gap-1 text-[#069494] font-bold">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span class="text-body-md">12%</span>
+</div>
+</div>
+<div class="mt-2 font-body-md text-on-surface-variant">
+                            Total Budget Managed Today
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid Section -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Feature Card -->
+<div class="md:col-span-8 glass-card p-12 rounded-lg flex flex-col justify-between min-h-[400px]">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" style="font-variation-settings: &quot;FILL&quot; 1;">account_balance_wallet</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Precision Vendor Ledger</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                                Automate payments and track vendor liabilities with sub-naira accuracy. Never lose track of a deposit again.
+                            </p>
+</div>
+<div class="mt-8 flex gap-4">
+<a href="Sign-Up.html"><button class="bg-primary text-on-primary px-6 py-2 rounded-full font-bold text-sm">Learn more</button></a>
+<a href="Sign-in.html"><button class="border border-primary text-primary px-6 py-2 rounded-full font-bold text-sm">View Demo</button></a>
+</div>
+</div>
+<!-- Small Feature Card 1 -->
+<div class="md:col-span-4 bg-primary rounded-lg p-10 text-on-primary flex flex-col justify-center">
+<h3 class="font-headline-sm text-headline-sm mb-4">Real-time Guest Analytics</h3>
+<p class="font-body-md text-body-md opacity-90 mb-6">
+                            Smart RSVP tracking that predicts catering requirements based on historical attendance data.
+                        </p>
+<div class="h-1 bg-on-primary/20 rounded-full w-full">
+<div class="h-full bg-on-primary rounded-full w-3/4"></div>
+</div>
+</div>
+<!-- Small Feature Card 2 -->
+<div class="md:col-span-4 glass-card p-10 rounded-lg flex flex-col justify-between" style="--mouse-x: 62.01171875px; --mouse-y: 110.56640625px;">
+<span class="material-symbols-outlined text-tertiary text-4xl" data-weight="fill">security</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Escrow Protected</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure your vendor deposits with our integrated escrow service.</p>
+</div>
+</div>
+<!-- Medium Feature Card -->
+<div class="md:col-span-8 bg-surface-container-highest rounded-lg overflow-hidden flex flex-col md:flex-row items-center">
+<div class="p-10 md:w-1/2">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Smart Currency Conversion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Effortlessly manage international vendors with real-time NGN/USD conversions and hedge against volatility.
+                            </p>
+</div>
+<div class="md:w-1/2 h-full min-h-[250px] relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A clean, minimalist macro shot of sleek financial cards and a mobile phone displaying a high-tech currency conversion dashboard. The lighting is bright and modern, with a professional fintech aesthetic using soft teals and neutral tones. The composition is angled and dynamic, reflecting world-class precision." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCxOTJPAberDNzeJxBHBnpz-FD3of-gR3HD5_KQDtQrErw9lVp872mVFKzGWda0GKkk51lWYC4uB6fi4jxYG2dlWIfSGPdywpjOmlLhz_S2YRuLBqoHWB7l45Td0xWlmwEbkf-8UGT9E6nzP4lQdM-CCsukdbv5LhV9xXBfK2m8hDzcVY6r8C6vnn3sZF3AUZET8S8gFgeh29AzUIcvXHcEeaNR_cAAzNB67BxDfQaBxZEevxBJgBENUXmjSKgZCrqqlh2NRjWRZKxe&quot;);"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 relative overflow-hidden">
+
+<div class="max-w-container-max mx-auto px-margin-desktop text-center relative z-10">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-8">
+                    Ready to elevate your <br> planning experience?
+                </h2>
+<div class="flex flex-col md:flex-row justify-center items-center gap-6">
+<a href="Contact-Us.html"><button class="bg-primary text-on-primary px-12 py-5 rounded-full font-bold text-lg hover:shadow-lg transition-all active:scale-95">
+                        Book a Private Demo
+                    </button></a>
+<a href="Pricing.html"><button class="text-primary font-bold text-lg flex items-center gap-2 group">
+                        View Pricing Plans 
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button></a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full pt-16 pb-8 bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Footer Brand & Copyright -->
+<div class="flex flex-col justify-between space-y-8">
+<div>
+<a href="/"><div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed mb-4">
+                        EventSense</div></a>
+<p class="font-body-md text-on-surface-variant max-w-xs">
+                        The ultimate financial intelligence platform for the Nigerian event ecosystem.
+                    </p>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant opacity-60">
+                    © 2026 EventSense. A product of Marka Event Fulfillment.<br></div>
+</div>
+<!-- Footer Links -->
+<div class="grid grid-cols-2 gap-8 md:justify-items-end items-start h-full">
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-on-surface">SOLUTIONS</span>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all duration-300" href="Contact-Us.html">Contact Us</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all duration-300" href="Contact-Us.html">Book a Demo</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-on-surface">LEGAL</span>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all duration-300" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all duration-300" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

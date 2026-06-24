@@ -1,0 +1,724 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EventSense - Adekunle-Ojo Wedding Budget</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dadff3",
+                    "tertiary-container": "#cca72f",
+                    "on-surface-variant": "#3d4949",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-dim": "#dbdad5",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-container-highest": "#e4e2dd",
+                    "surface-bright": "#fbf9f4",
+                    "secondary-fixed": "#dde2f6",
+                    "outline": "#6d7979",
+                    "on-primary-container": "#f3fffe",
+                    "primary-container": "#008282",
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "on-tertiary-container": "#4e3d00",
+                    "surface-container-high": "#eae8e3",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6ad7d7",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "inverse-surface": "#30312e",
+                    "primary-fixed": "#88f4f3",
+                    "outline-variant": "#bcc9c8",
+                    "secondary": "#585e6f",
+                    "on-surface": "#1b1c19",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "surface": "#fbf9f4",
+                    "background": "#fbf9f4",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary-fixed": "#002020",
+                    "surface-variant": "#e4e2dd",
+                    "surface-tint": "#006a6a",
+                    "surface-container": "#f0eee9",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "primary": "#006767",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f5f3ee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "base-unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .sidebar-active {
+            box-shadow: inset -4px 0 0 0 #006767;
+        }
+        body {
+            background-color: #f9f7f2;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bcc9c8;
+            border-radius: 10px;
+        }
+    </style>
+    <script src="js/auth-guard.js"></script>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar (from JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col py-base-unit bg-surface dark:bg-surface-dim backdrop-blur-xl border-r border-outline-variant/10 shadow-sm z-50">
+<div class="px-6 py-8">
+<a href="/"><h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">EventSense</h1></a>
+<p class="text-xs text-outline opacity-70 uppercase tracking-widest mt-1">Premium Event Management</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+                    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200 active:scale-95" href="Dashboard.html">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span class="font-body-md text-body-md">Dashboard</span>
+                    </a>
+                    <!-- Active State Logic: Events is active for an event detail page -->
+                    <a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed bg-secondary-container/30" href="Event-list.html">
+                        <span class="material-symbols-outlined">event</span>
+                        <span class="font-body-md text-body-md">Events</span>
+                    </a>
+
+
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200 active:scale-95" href="Budget-Estimates.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Budget Estimates</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200 active:scale-95" href="Analytics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-3 pb-6 border-t border-outline-variant/10 pt-6">
+                    <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-all duration-200" href="Profile.html">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span class="font-body-md text-body-md">Profile</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200 active:scale-95" href="#" onclick="localStorage.clear(); window.location.href='Sign-in.html';">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">logout</span>
+                        <span class="font-body-md text-body-md">Sign Out</span>
+                    </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-2">
+<span class="text-outline text-sm font-label-caps">Home / Events / Adekunle Wedding</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">help</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a confident Nigerian event manager, wearing a stylish charcoal blazer and white shirt, with soft warm lighting against a blurred modern office background. High-trust corporate aesthetic with high-definition warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi8mL997cIN4Xr5FPPsHLZN_YQI9iBOtjF7wEiooi-xUJPPxtV21tJGOfqgsPIomqTRmqeS6GNUfLU8tJHy2JVuYVDk_hbKtWtaBZBJkztReQ8-WTpx8gaoxbUVUR6T13YOct6ph151HPGmhnMHkLx6mBxqhCF2k7jb37f5xZunH1wl3u0JZRi2daZ6ro6MNM5jTibJomW0k7kt8D3sc5NXLcxyPWC8_vIfgFUopPzqbfEELj9NrXOCoUkBopdWc5K8Wzr3LZ8G7xp">
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-24 pb-20 px-margin-desktop max-w-container-max mx-auto">
+<!-- Page Header Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-[10px] font-label-caps tracking-widest" id="event-type-badge">WEDDING</span>
+<h2 class="font-headline-md text-headline-md text-primary" id="event-name">Adekunle-Ojo Wedding</h2>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-2 text-outline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">person</span>
+<span class="font-body-md text-body-md">Client: <span class="font-semibold text-on-surface" id="event-client">Kunle Adekunle</span></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="font-body-md text-body-md"><span class="font-semibold text-on-surface" id="event-guests">450</span> Guests</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="font-body-md text-body-md" id="event-date">Dec 15, 2024</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-lg flex flex-col items-end">
+<span class="font-label-caps text-outline mb-1 uppercase tracking-tighter">Budget Ceiling</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-semibold text-primary">₦</span>
+<span class="font-currency-display text-currency-display text-primary" id="event-budget">12,000,000</span>
+</div>
+</div>
+</section>
+<!-- Main Dashboard Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Full Cost Breakdown Table -->
+<div class="lg:col-span-8 glass-card rounded-lg overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center flex-wrap gap-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cost Breakdown</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<label class="font-label-caps text-label-caps text-outline whitespace-nowrap">Min Vendor Quality</label>
+<select id="min-score-select" class="bg-surface-container-low border border-outline-variant/30 rounded-md px-3 py-2 text-sm font-semibold text-on-surface focus:border-primary focus:ring-0">
+<option value="0">None (0)</option>
+<option value="50">50</option>
+<option value="70" selected>70</option>
+<option value="85">85</option>
+</select>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-on-primary px-6 py-3 rounded-full flex items-center gap-2 font-semibold transition-all transform active:scale-95 shadow-md" onclick="runOptimization()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                            Run Optimization
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label-caps text-outline">Category</th>
+<th class="px-6 py-4 font-label-caps text-outline text-right">Estimated Cost (₦)</th>
+<th class="px-6 py-4 font-label-caps text-outline text-right">Vendor Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-semibold">Catering &amp; Drinks</span>
+</td>
+<td class="px-6 py-5 text-right font-medium">4,500,000</td>
+<td class="px-6 py-5 text-right">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded text-xs">Contracted</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<span class="font-semibold">Venue Rental</span>
+</td>
+<td class="px-6 py-5 text-right font-medium">3,000,000</td>
+<td class="px-6 py-5 text-right">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded text-xs">Confirmed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-secondary-fixed/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">flare</span>
+</div>
+<span class="font-semibold">Decor &amp; Lighting</span>
+</td>
+<td class="px-6 py-5 text-right font-medium">2,200,000</td>
+<td class="px-6 py-5 text-right">
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded text-xs">Pending</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">camera_enhance</span>
+</div>
+<span class="font-semibold">Photo &amp; Video</span>
+</td>
+<td class="px-6 py-5 text-right font-medium">1,100,000</td>
+<td class="px-6 py-5 text-right">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded text-xs">Contracted</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+<span class="font-semibold">Entertainment (Band/DJ)</span>
+</td>
+<td class="px-6 py-5 text-right font-medium">850,000</td>
+<td class="px-6 py-5 text-right">
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded text-xs">Sourcing</span>
+</td>
+</tr>
+</tbody>
+<tfoot class="bg-surface-container-high/50 font-bold">
+<tr>
+<td class="px-6 py-4">Total Estimate</td>
+<td class="px-6 py-4 text-right" id="tfoot-total">₦ 11,650,000</td>
+<td class="px-6 py-4 text-right text-primary text-xs tracking-wider" id="tfoot-status">UNDER CEILING</td>
+</tr>
+</tfoot>
+</table>
+</div>
+<div id="no-breakdown-msg" class="hidden p-6 text-center text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl mb-2 block">info</span>
+<p>Unable to load cost breakdown. Create this event through the planner to enable cost analysis tracking.</p>
+</div>
+</div>
+<!-- Savings Summary Card -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-card p-8 rounded-lg border-primary/20 relative overflow-hidden h-full">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container mb-6">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">AI Optimization Summary</h4>
+<p class="text-on-surface-variant font-body-md mb-8 leading-relaxed" id="optimization-summary-text">
+Our engine analyzed current vendor rates and historical Nigerian event data to find hidden efficiencies.
+</p>
+<div class="bg-primary/5 border-l-4 border-primary p-4 rounded-r-lg mb-6">
+<div class="flex items-baseline gap-1 text-primary mb-2">
+<span class="text-xl font-bold">₦</span>
+<span class="text-3xl font-extrabold" id="savings-amount">0</span>
+<span class="text-sm font-medium ml-1">Savings vs. Estimate</span>
+</div>
+<div class="flex items-baseline gap-1 text-outline border-t border-primary/10 pt-2 mt-1">
+<span class="text-base font-bold">₦</span>
+<span class="text-lg font-bold" id="headroom-amount">0</span>
+<span class="text-xs font-medium ml-1">Budget Headroom</span>
+</div>
+<p id="headroom-note" class="hidden mt-3 px-3 py-2 bg-tertiary-container/20 text-on-tertiary-fixed-variant rounded text-xs leading-relaxed"></p>
+<p id="budget-exceed-note" class="hidden mt-3 px-4 py-3 bg-amber-50 border border-amber-200 text-amber-800 rounded text-xs leading-relaxed"></p>
+</div>
+<ul class="space-y-4" id="savings-tips"></ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Optimization Comparison Section -->
+<section class="mt-16 opacity-0 translate-y-8 transition-all duration-700" id="comparison-results">
+<h3 class="font-headline-sm text-headline-sm mb-8 text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined">compare_arrows</span>
+                    Optimization Analysis
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Left: Original Estimate -->
+<div class="glass-card p-8 rounded-lg">
+<div class="flex items-center justify-between mb-8">
+<span class="font-label-caps text-outline tracking-wider">ORIGINAL ESTIMATE</span>
+<span class="text-on-surface-variant font-bold" id="original-total">₦ 11,650,000</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface font-semibold">Catering &amp; Drinks</span>
+<span class="text-outline">₦ 4,500,000</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-outline h-1.5 rounded-full" style="width: 38.6%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface font-semibold">Venue Rental</span>
+<span class="text-outline">₦ 3,000,000</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-outline h-1.5 rounded-full" style="width: 25.7%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface font-semibold">Decor &amp; Lighting</span>
+<span class="text-outline">₦ 2,200,000</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-outline h-1.5 rounded-full" style="width: 18.8%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Optimized Estimate -->
+<div class="glass-card p-8 rounded-lg border-primary/10 shadow-lg relative">
+<div class="absolute top-0 right-8 transform -translate-y-1/2">
+<span class="bg-primary text-on-primary px-4 py-1 rounded-full text-xs font-bold shadow-md">AI ENHANCED</span>
+</div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-label-caps text-primary tracking-wider">OPTIMIZED ESTIMATE</span>
+<span class="text-primary font-bold" id="optimized-total">₦ 11,310,000</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface font-semibold">Catering &amp; Drinks</span>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold">₦ 4,320,000</span>
+<span class="text-[10px] text-primary font-bold">(-4%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 38.2%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface font-semibold">Venue Rental</span>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold">₦ 3,000,000</span>
+<span class="text-[10px] text-outline">MATCH</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 26.5%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface font-semibold">Decor &amp; Lighting</span>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold">₦ 2,040,000</span>
+<span class="text-[10px] text-primary font-bold">(-7.2%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 18.0%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Success Message Overlay (hidden) -->
+<div class="fixed bottom-8 right-8 bg-on-surface text-surface px-6 py-4 rounded-lg shadow-2xl flex items-center gap-4 translate-y-24 transition-transform duration-300 z-[100]" id="toast">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<div>
+<p class="font-bold">Budget Optimized</p>
+<p class="text-xs opacity-70" id="toast-message">Ready to optimize.</p>
+</div>
+</div>
+    <script src="js/api.js"></script>
+    <script>
+        var currentEvent = null;
+
+        function getEventId() {
+            return new URLSearchParams(window.location.search).get('id');
+        }
+
+        async function loadEvent() {
+            var id = getEventId();
+            if (!id) {
+                document.querySelector('main').innerHTML = '<div class="flex items-center justify-center h-64"><p class="text-on-surface-variant text-body-lg">No event selected</p></div>';
+                return;
+            }
+            try {
+                var eventData = await apiFetch('/planner/events/' + id);
+                var analyticsData = null;
+                try { 
+                    analyticsData = await apiFetch('/planner/analytics/' + id);
+                    if (analyticsData && (!analyticsData.category_variance_breakdown || analyticsData.category_variance_breakdown.length === 0)) {
+                        analyticsData = null;
+                    }
+                } catch (e) { console.error('Analytics fetch failed:', e); }
+                if (!analyticsData) {
+                    try {
+                        var estimateResult = await apiFetch('/planner/estimate', {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                event_type: eventData.event_type,
+                                guest_count: parseInt(eventData.guest_count || 100),
+                                location_factor: parseFloat(eventData.location_factor) || 1.0
+                            })
+                        });
+                        if (estimateResult && estimateResult.category_breakdown) {
+                            analyticsData = {
+                                category_variance_breakdown: [],
+                                budget: parseFloat(eventData.total_budget),
+                                actual_cost: parseFloat(eventData.actual_cost) || parseFloat(eventData.total_budget)
+                            };
+                            var actualTotal = parseFloat(eventData.actual_cost) || parseFloat(eventData.total_budget);
+                            var estimatedTotal = estimateResult.total_estimated_cost;
+                            var ratio = estimatedTotal > 0 ? actualTotal / estimatedTotal : 1.0;
+                            var cats = estimateResult.category_breakdown;
+                            for (var k in cats) {
+                                if (cats.hasOwnProperty(k)) {
+                                    var est = cats[k];
+                                    analyticsData.category_variance_breakdown.push({
+                                        category: k,
+                                        estimated: est,
+                                        actual: parseFloat((est * ratio).toFixed(2))
+                                    });
+                                }
+                            }
+                        }
+                    } catch (e) { console.error('Estimate fallback failed:', e); }
+                }
+                currentEvent = eventData;
+                renderEvent(eventData, analyticsData);
+            } catch (err) {
+                document.querySelector('main').innerHTML = '<div class="flex items-center justify-center h-64"><p class="text-error text-body-lg">Failed to load event: ' + err.message + '</p></div>';
+            }
+        }
+
+        function renderEvent(event, analytics) {
+            document.title = 'EventSense - ' + event.name + ' Budget';
+            document.getElementById('event-name').textContent = event.name;
+            document.getElementById('event-type-badge').textContent = event.event_type.toUpperCase();
+            document.getElementById('event-client').textContent = event.created_by || '—';
+            document.getElementById('event-guests').textContent = event.guest_count;
+            var d = new Date((event.event_date || '').split('T')[0] + 'T00:00:00');
+            document.getElementById('event-date').textContent = isNaN(d.getTime()) ? '—' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            document.getElementById('event-budget').textContent = Number(event.total_budget).toLocaleString();
+
+            var breakdown = (analytics && analytics.category_variance_breakdown && analytics.category_variance_breakdown.length > 0)
+                ? analytics.category_variance_breakdown
+                : null;
+
+            if (!breakdown) {
+                breakdown = [];
+                document.getElementById('no-breakdown-msg').classList.remove('hidden');
+            }
+
+            var totalEstimated = 0, totalActual = 0;
+            for (var i = 0; i < breakdown.length; i++) {
+                totalEstimated += breakdown[i].estimated;
+                totalActual += breakdown[i].actual;
+            }
+            var budgetNum = parseFloat(event.total_budget);
+
+            var tbody = document.querySelector('.overflow-x-auto table tbody');
+            if (tbody) {
+                var icons = { 'Caterers': 'restaurant', 'Drink Suppliers': 'local_bar', 'Event Centers': 'location_on', 'Decorators': 'flare', 'Light Engineers': 'light', 'DJs': 'music_note', 'MCs': 'mic', 'Security': 'security', 'Ushers': 'handshake', 'Venue': 'location_on', 'Catering': 'restaurant', 'Decor & Lighting': 'flare', 'Entertainment': 'music_note', 'Photography': 'camera_enhance', 'Security & Ushers': 'security', 'Drinks & Bar': 'local_bar', 'Other': 'more_horiz' };
+                var rows = '';
+                for (var i = 0; i < breakdown.length; i++) {
+                    var c = breakdown[i];
+                    rows += '<tr class="hover:bg-surface-bright transition-colors"><td class="px-6 py-5 flex items-center gap-3"><div class="w-10 h-10 rounded bg-tertiary-container/20 flex items-center justify-center text-tertiary"><span class="material-symbols-outlined">' + (icons[c.category] || 'category') + '</span></div><span class="font-semibold">' + c.category + '</span></td><td class="px-6 py-5 text-right font-medium">' + Number(c.estimated).toLocaleString() + '</td><td class="px-6 py-5 text-right"><span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded text-xs">Planned</span></td></tr>';
+                }
+                tbody.innerHTML = rows;
+            }
+
+            var tfootTotal = document.getElementById('tfoot-total');
+            if (tfootTotal) tfootTotal.textContent = '₦ ' + totalEstimated.toLocaleString();
+
+            var totalRow = document.getElementById('tfoot-status');
+            if (totalRow) {
+                var diff = budgetNum - totalEstimated;
+                totalRow.textContent = diff >= 0 ? 'UNDER CEILING' : 'OVER CEILING';
+                totalRow.className = 'px-6 py-4 text-right text-xs tracking-wider ' + (diff >= 0 ? 'text-primary' : 'text-error');
+            }
+
+            var origContainer = document.querySelector('#comparison-results .glass-card:first-child .space-y-6');
+            if (origContainer) {
+                var maxEst = 1;
+                for (var i = 0; i < breakdown.length; i++) { if (breakdown[i].estimated > maxEst) maxEst = breakdown[i].estimated; }
+                var html = '';
+                for (var i = 0; i < breakdown.length; i++) {
+                    var c = breakdown[i];
+                    var pct = (c.estimated / maxEst) * 100;
+                    html += '<div><div class="flex justify-between text-sm mb-2"><span class="text-on-surface font-semibold">' + c.category + '</span><span class="text-outline">' + formatCurrency(c.estimated) + '</span></div><div class="w-full bg-surface-container rounded-full h-1.5"><div class="bg-outline h-1.5 rounded-full" style="width:' + Math.min(pct, 100) + '%"></div></div></div>';
+                }
+                origContainer.innerHTML = html;
+            }
+
+            var origTotal = document.getElementById('original-total');
+            if (origTotal) origTotal.textContent = formatCurrency(totalEstimated);
+
+            var optContainer = document.querySelector('#comparison-results .glass-card.border-primary\\/10 .space-y-6');
+            if (optContainer) {
+                var maxActual = 1;
+                for (var i = 0; i < breakdown.length; i++) { if (breakdown[i].actual > maxActual) maxActual = breakdown[i].actual; }
+                var html = '';
+                for (var i = 0; i < breakdown.length; i++) {
+                    var c = breakdown[i];
+                    var pct = (c.actual / maxActual) * 100;
+                    var savings = c.estimated - c.actual;
+                    var savingsPct = c.estimated > 0 ? ((savings / c.estimated) * 100).toFixed(1) : 0;
+                    html += '<div><div class="flex justify-between text-sm mb-2"><span class="text-on-surface font-semibold">' + c.category + '</span><div class="flex items-center gap-2"><span class="text-primary font-bold">' + formatCurrency(c.actual) + '</span>' + (savings > 0 ? '<span class="text-[10px] text-primary font-bold">(-' + savingsPct + '%)</span>' : '<span class="text-[10px] text-outline">MATCH</span>') + '</div></div><div class="w-full bg-surface-container rounded-full h-1.5"><div class="bg-primary h-1.5 rounded-full" style="width:' + Math.min(pct, 100) + '%"></div></div></div>';
+                }
+                optContainer.innerHTML = html;
+            }
+
+            var optTotal = document.getElementById('optimized-total');
+            if (optTotal) optTotal.textContent = formatCurrency(totalActual);
+
+            var totalSavings = Math.max(totalEstimated - totalActual, 0);
+            var savingsEl = document.getElementById('savings-amount');
+            if (savingsEl) savingsEl.textContent = formatCurrency(totalSavings);
+
+            var summaryText = document.getElementById('optimization-summary-text');
+            if (summaryText) {
+                if (totalSavings > 0) {
+                    summaryText.textContent = 'Our engine analyzed ' + breakdown.length + ' cost categories and identified potential savings of ' + formatCurrency(totalSavings) + ' by optimizing vendor selection and resource allocation.';
+                } else {
+                    summaryText.textContent = 'Our engine analyzed ' + breakdown.length + ' cost categories. Current estimates are already optimized with no further savings identified.';
+                }
+            }
+
+            var tipsList = document.getElementById('savings-tips');
+            if (tipsList) {
+                var tips = [];
+                for (var i = 0; i < breakdown.length; i++) {
+                    var c = breakdown[i];
+                    var sv = c.estimated - c.actual;
+                    if (sv > 0) {
+                        tips.push('Optimized ' + c.category + ' costs from ' + formatCurrency(c.estimated) + ' to ' + formatCurrency(c.actual) + ', saving ' + formatCurrency(sv) + '.');
+                    }
+                }
+                if (tips.length === 0) {
+                    tips.push('All categories are within estimated budget.');
+                    tips.push('No optimization opportunities identified at this time.');
+                }
+                var tipHtml = '';
+                for (var i = 0; i < tips.length && i < 5; i++) {
+                    tipHtml += '<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-lg mt-1">check_circle</span><span class="text-sm text-on-surface-variant">' + tips[i] + '</span></li>';
+                }
+                tipsList.innerHTML = tipHtml;
+            }
+
+            document.getElementById('comparison-results').classList.remove('opacity-0', 'translate-y-8');
+            document.getElementById('comparison-results').classList.add('opacity-100', 'translate-y-0');
+        }
+
+        function runOptimization() {
+            if (!currentEvent) return;
+            var btn = document.querySelector('button[onclick="runOptimization()"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Optimizing...';
+
+            var thresholdSelect = document.getElementById('min-score-select');
+            var threshold = thresholdSelect ? parseFloat(thresholdSelect.value) : 0.0;
+
+            apiFetch('/planner/optimize', {
+                method: 'POST',
+                body: JSON.stringify({
+                    budget: parseFloat(currentEvent.total_budget),
+                    guest_count: parseInt(currentEvent.guest_count),
+                    location_factor: parseFloat(currentEvent.location_factor) || 1.0,
+                    event_type: currentEvent.event_type || 'Wedding',
+                    min_score_threshold: threshold,
+                    event_id: currentEvent.id
+                })
+            }).then(function(result) {
+                var optTotalEl = document.getElementById('optimized-total');
+                if (optTotalEl) optTotalEl.textContent = formatCurrency(result.total_optimized_cost || 0);
+
+                if (result.selected_vendors) {
+                    var optContainer = document.querySelector('#comparison-results .glass-card.border-primary\\/10 .space-y-6');
+                    if (optContainer) {
+                        var html = '';
+                        for (var i = 0; i < result.selected_vendors.length; i++) {
+                            var v = result.selected_vendors[i];
+                            html += '<div class="flex justify-between text-sm mb-2"><span class="text-on-surface font-semibold">' + v.category + '</span><span class="text-primary font-bold">' + formatCurrency(v.cost) + '</span></div>';
+                        }
+                        optContainer.innerHTML = html;
+                    }
+                }
+
+                var savingsEl = document.getElementById('savings-amount');
+                if (savingsEl) savingsEl.textContent = formatCurrency(result.savings_vs_estimate || 0);
+                var headroomEl = document.getElementById('headroom-amount');
+                if (headroomEl) headroomEl.textContent = formatCurrency(result.budget_headroom || 0);
+                var headroomNote = document.getElementById('headroom-note');
+                if (headroomNote) {
+                    if (result.note) {
+                        headroomNote.textContent = result.note;
+                        headroomNote.classList.remove('hidden');
+                    } else {
+                        headroomNote.classList.add('hidden');
+                    }
+                }
+
+                var budget = parseFloat(currentEvent.total_budget);
+                var estimatedTotal = parseFloat(result.estimated_total_cost) || 0;
+                var budgetNote = document.getElementById('budget-exceed-note');
+                if (budgetNote) {
+                    if (estimatedTotal > 0 && budget > 2 * estimatedTotal) {
+                        budgetNote.textContent = 'Your budget ceiling (' + formatCurrency(budget) + ') is well above the typical cost for this event type (' + formatCurrency(estimatedTotal) + ' estimated). The optimizer found the most cost-effective vendor combination at ' + formatCurrency(result.total_optimized_cost || 0) + ' — it does not spend up to your ceiling, since its goal is minimizing cost, not maximizing spend.';
+                        budgetNote.classList.remove('hidden');
+                    } else {
+                        budgetNote.classList.add('hidden');
+                    }
+                }
+
+                var summaryText = document.getElementById('optimization-summary-text');
+                if (summaryText && result.savings_vs_estimate > 0) {
+                    summaryText.textContent = 'Our engine analyzed ' + (result.selected_vendors ? result.selected_vendors.length : 9) + ' cost categories and identified potential savings of ' + formatCurrency(result.savings_vs_estimate) + ' by optimizing vendor selection and resource allocation.';
+                }
+
+                document.getElementById('toast').querySelector('p:last-child').textContent = 'Total optimized cost: ' + formatCurrency(result.total_optimized_cost || 0) + '. Savings vs estimate: ' + formatCurrency(result.savings_vs_estimate || 0) + '.';
+                document.getElementById('toast').classList.remove('translate-y-24');
+
+                btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;">bolt</span> Run Optimization';
+                btn.disabled = false;
+
+                setTimeout(function() { document.getElementById('toast').classList.add('translate-y-24'); }, 4000);
+            }).catch(function(err) {
+                alert('Optimization failed: ' + err.message);
+                btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;">bolt</span> Run Optimization';
+                btn.disabled = false;
+            });
+        }
+
+        loadEvent();
+    </script>
+</body></html>

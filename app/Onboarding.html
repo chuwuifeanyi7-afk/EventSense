@@ -1,0 +1,307 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EventSense - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary": "#585e6f",
+                    "on-tertiary-container": "#4e3d00",
+                    "error-container": "#ffdad6",
+                    "surface": "#fbf9f4",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "outline": "#6d7979",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#eae8e3",
+                    "surface-container": "#f0eee9",
+                    "on-surface": "#1b1c19",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-surface-variant": "#3d4949",
+                    "tertiary-container": "#cca72f",
+                    "surface-tint": "#006a6a",
+                    "primary-container": "#008282",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-error-container": "#93000a",
+                    "primary": "#006767",
+                    "secondary-fixed": "#dde2f6",
+                    "surface-container-low": "#f5f3ee",
+                    "outline-variant": "#bcc9c8",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#88f4f3",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fbf9f4",
+                    "on-primary-fixed": "#002020",
+                    "on-tertiary-fixed": "#241a00",
+                    "tertiary": "#735c00",
+                    "inverse-primary": "#6ad7d7",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "background": "#fbf9f4",
+                    "secondary-container": "#dadff3",
+                    "surface-variant": "#e4e2dd",
+                    "inverse-surface": "#30312e",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-primary-container": "#f3fffe",
+                    "surface-dim": "#dbdad5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                    "currency-display": ["40px", { "lineHeight": "48px", "fontWeight": "600" }],
+                    "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f4;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .step-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in { opacity: 1; transform: translateX(0); }
+        .fade-out-left { opacity: 0; transform: translateX(-40px); pointer-events: none; }
+        .fade-out-right { opacity: 0; transform: translateX(40px); pointer-events: none; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .pill-button {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .pill-button:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 md:p-12">
+<!-- Subtle Atmospheric Background -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-tertiary/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Onboarding Container -->
+<main class="w-full max-w-[640px] relative">
+<!-- Header & Progress -->
+<header class="mb-12 text-center">
+<a href="/"><h1 class="font-display-lg text-display-lg text-primary mb-4 tracking-tighter">EventSense</h1></a>
+<div class="flex justify-center items-center gap-4">
+<div class="font-label-caps text-label-caps text-on-surface-variant tracking-widest" id="step-indicator-text">STEP 1 / 3</div>
+<div class="flex gap-1.5">
+<div class="w-8 h-1.5 rounded-full bg-primary transition-all duration-300" id="dot-1"></div>
+<div class="w-2 h-1.5 rounded-full bg-outline-variant transition-all duration-300" id="dot-2"></div>
+<div class="w-2 h-1.5 rounded-full bg-outline-variant transition-all duration-300" id="dot-3"></div>
+</div>
+</div>
+</header>
+<!-- Steps Content -->
+<div class="relative min-h-[480px]">
+<!-- Step 1: Create your first event -->
+<section class="step-transition absolute inset-0 glass-card rounded-lg p-8 md:p-12 flex flex-col items-center text-center fade-in" id="step-1">
+<div class="mb-8 w-full grid grid-cols-3 gap-4">
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-outline-variant/20 hover:bg-white/40 transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">celebration</span>
+</div>
+<span class="font-label-caps text-label-caps">WEDDING</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-outline-variant/20 hover:bg-white/40 transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">church</span>
+</div>
+<span class="font-label-caps text-label-caps">FUNERAL</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-outline-variant/20 hover:bg-white/40 transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">cake</span>
+</div>
+<span class="font-label-caps text-label-caps">BIRTHDAY</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Create your first event</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-md">
+                    Let's begin by selecting the celebration you're planning. We'll tailor your dashboard to your cultural needs.
+                </p>
+<button class="pill-button mt-auto w-full py-4 bg-primary text-on-primary rounded-full font-body-lg text-body-lg font-bold shadow-lg shadow-primary/20 hover:opacity-90" onclick="nextStep(2)">
+                    Get Started
+                </button>
+</section>
+<!-- Step 2: Set your budget and guest count -->
+<section class="step-transition absolute inset-0 glass-card rounded-lg p-8 md:p-12 flex flex-col opacity-0 translate-x-10 pointer-events-none" id="step-2">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Scope your vision</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    Define the scale of your celebration so we can optimize your vendor matches.
+                </p>
+<div class="space-y-6 mb-10">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">EXPECTED GUEST COUNT</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined">groups</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border border-outline-variant bg-white/40 focus:ring-2 focus:ring-primary focus:border-transparent outline-none font-body-md text-body-md" placeholder="e.g. 250" type="number">
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">TOTAL ESTIMATED BUDGET (₦)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-on-surface-variant">₦</span>
+<input class="w-full pl-10 pr-4 py-4 rounded-xl border border-outline-variant bg-white/40 focus:ring-2 focus:ring-primary focus:border-transparent outline-none font-headline-sm text-headline-sm" placeholder="5,000,000" type="text">
+</div>
+<p class="mt-2 font-label-caps text-[10px] text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">info</span>
+                            Average wedding budget in Lagos is ₦3.5M
+                        </p>
+</div>
+</div>
+<div class="flex gap-4 mt-auto">
+<button class="w-1/3 py-4 border-2 border-primary text-primary rounded-full font-body-lg text-body-lg font-bold hover:bg-primary/5" onclick="nextStep(1)">
+                        Back
+                    </button>
+<button class="pill-button flex-1 py-4 bg-primary text-on-primary rounded-full font-body-lg text-body-lg font-bold shadow-lg shadow-primary/20 hover:opacity-90" onclick="nextStep(3)">
+                        Continue
+                    </button>
+</div>
+</section>
+<!-- Step 3: Calculation and optimization -->
+<section class="step-transition absolute inset-0 glass-card rounded-lg p-8 md:p-12 flex flex-col items-center text-center opacity-0 translate-x-10 pointer-events-none" id="step-3">
+<div class="relative mb-10 w-32 h-32 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/10 rounded-full animate-pulse"></div>
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">We've optimized your event</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    Our AI has analyzed current vendor rates and historical data for your event type.
+                </p>
+<!-- Result Card -->
+<div class="w-full bg-primary-container/20 rounded-xl p-6 border border-primary/20 mb-10 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-6xl text-primary">savings</span>
+</div>
+<div class="relative z-10">
+<span class="font-label-caps text-label-caps text-primary tracking-widest block mb-2">POTENTIAL SAVINGS FOUND</span>
+<div class="font-currency-display text-currency-display text-primary">₦280,000</div>
+<p class="font-body-md text-body-md text-on-primary-fixed-variant mt-2">
+                            Through smart vendor bundling and early booking.
+                        </p>
+</div>
+</div>
+<button class="pill-button mt-auto w-full py-4 bg-primary text-on-primary rounded-full font-body-lg text-body-lg font-bold shadow-lg shadow-primary/20 hover:opacity-90 flex items-center justify-center gap-2" onclick="window.location.href='Sign-in.html'">
+                    Go to Sign In
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</section>
+</div>
+<!-- Footer Help -->
+<footer class="mt-8 flex justify-center items-center gap-6">
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">Need Help?</a>
+</footer>
+</main>
+<script>
+        let currentStep = 1;
+
+        function nextStep(step) {
+            const currentElement = document.getElementById(`step-${currentStep}`);
+            const nextElement = document.getElementById(`step-${step}`);
+            
+            // Logic for indicators
+            document.getElementById('step-indicator-text').innerText = `STEP ${step} / 3`;
+            
+            for(let i=1; i<=3; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === step) {
+                    dot.classList.remove('w-2', 'bg-outline-variant');
+                    dot.classList.add('w-8', 'bg-primary');
+                } else {
+                    dot.classList.remove('w-8', 'bg-primary');
+                    dot.classList.add('w-2', 'bg-outline-variant');
+                }
+            }
+
+            // Animation
+            if (step > currentStep) {
+                currentElement.classList.add('fade-out-left');
+                currentElement.classList.remove('fade-in');
+                
+                nextElement.classList.remove('fade-out-right', 'pointer-events-none');
+                nextElement.classList.add('fade-in');
+                nextElement.style.pointerEvents = 'auto';
+            } else {
+                currentElement.classList.add('fade-out-right');
+                currentElement.classList.remove('fade-in');
+                
+                nextElement.classList.remove('fade-out-left', 'pointer-events-none');
+                nextElement.classList.add('fade-in');
+                nextElement.style.pointerEvents = 'auto';
+            }
+
+            currentStep = step;
+        }
+
+        // Initialize first step
+        document.addEventListener('DOMContentLoaded', () => {
+            const step1 = document.getElementById('step-1');
+            step1.classList.add('fade-in');
+        });
+    </script>
+
+
+</body></html>

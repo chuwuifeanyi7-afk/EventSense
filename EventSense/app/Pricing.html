@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pricing | EventSense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "on-secondary-container": "#5d6273",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#151b29",
+                    "inverse-surface": "#30312e",
+                    "background": "#fbf9f4",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e4e2dd",
+                    "on-primary-container": "#f3fffe",
+                    "surface-bright": "#fbf9f4",
+                    "tertiary-fixed": "#ffe088",
+                    "secondary-fixed": "#dde2f6",
+                    "on-secondary-fixed-variant": "#414756",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e4e2dd",
+                    "inverse-on-surface": "#f2f1ec",
+                    "tertiary-container": "#cca72f",
+                    "surface": "#fbf9f4",
+                    "on-tertiary-container": "#4e3d00",
+                    "on-error": "#ffffff",
+                    "outline": "#6d7979",
+                    "secondary": "#585e6f",
+                    "surface-dim": "#dbdad5",
+                    "primary-container": "#008282",
+                    "inverse-primary": "#6ad7d7",
+                    "secondary-container": "#dadff3",
+                    "on-surface": "#1b1c19",
+                    "surface-tint": "#006a6a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#88f4f3",
+                    "on-surface-variant": "#3d4949",
+                    "on-background": "#1b1c19",
+                    "surface-container-low": "#f5f3ee",
+                    "outline-variant": "#bcc9c8",
+                    "surface-container": "#f0eee9",
+                    "primary": "#006767",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "tertiary": "#735c00",
+                    "on-primary-fixed": "#002020",
+                    "surface-container-high": "#eae8e3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "base-unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .text-obsidian { color: #1b1c19; }
+        .bg-warm-neutral { background-color: #fbf9f4; }
+    </style>
+</head>
+<body class="bg-warm-neutral text-on-background font-body-md antialiased">
+<!-- Top Navigation Bar -->
+<header class="w-full sticky top-0 z-50 bg-surface/60 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm">
+<nav class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<a href="/"><div class="font-display-lg text-display-lg tracking-tighter text-primary">EventSense</div></a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Events</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Vendors</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Pricing</a>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-body-md font-bold active:scale-95 transition-all duration-200" onclick="window.location.href='Sign-in.html'">
+                Launch app
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-16 px-margin-mobile md:px-margin-desktop overflow-hidden">
+
+<div class="max-w-container-max mx-auto text-center relative z-10">
+<span class="font-label-caps text-label-caps uppercase text-primary tracking-[0.2em] mb-4 block">Transparent Pricing</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-obsidian mb-6 max-w-3xl mx-auto">
+                    Plans built for every celebration scale
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Empowering Nigerian event planners with data-driven budget control and world-class financial precision.
+                </p>
+</div>
+</section>
+<!-- Pricing Tiers Section -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
+<!-- Essential Plan -->
+<div class="glass-card p-8 rounded-lg flex flex-col transition-all duration-300 hover:shadow-lg">
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-obsidian mb-2">Essential</h3>
+<p class="font-body-md text-on-surface-variant">For independent planners starting their journey.</p>
+</div>
+<div class="mb-8">
+<span class="font-currency-display text-currency-display text-obsidian">₦15,000</span>
+<span class="text-on-surface-variant font-body-md">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">5 Active Events</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Basic Cost Tracking</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">10 Vendor Comparisons</span>
+</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary/5 transition-colors">
+                            Get Started
+                        </button>
+</div>
+<!-- Professional Plan (Recommended) -->
+<div class="glass-card p-8 rounded-lg flex flex-col relative border-2 border-primary transition-all duration-300 shadow-xl scale-105 z-20 bg-white/80 shadow-2xl" style="border-width: 3px;">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-6 py-2 rounded-full font-label-caps text-label-caps uppercase shadow-lg z-30 tracking-widest">Most Popular</div>
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-obsidian mb-2">Professional</h3>
+<p class="font-body-md text-on-surface-variant">Advanced tools for growing agencies.</p>
+</div>
+<div class="mb-8">
+<span class="font-currency-display text-currency-display text-obsidian">₦45,000</span>
+<span class="text-on-surface-variant font-body-md">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-body-md font-bold text-obsidian">Unlimited Events</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">AI Budget Optimization</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Vendor Performance Data</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Exportable Reports</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-full shadow-lg active:scale-95 transition-all">
+                            Start Free Trial
+                        </button>
+</div>
+<!-- Enterprise Plan -->
+<div class="glass-card p-8 rounded-lg flex flex-col transition-all duration-300 hover:shadow-lg">
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-obsidian mb-2">Enterprise</h3>
+<p class="font-body-md text-on-surface-variant">Scale without limits for large-scale firms.</p>
+</div>
+<div class="mb-8">
+<span class="font-headline-md text-headline-md text-obsidian">Custom</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Multi-user Role Permissions</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Custom API Integrations</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Dedicated Support</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">White-labeling</span>
+</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary/5 transition-colors">
+                            Contact Sales
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low/30">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-md text-headline-md text-obsidian mb-12 text-center">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="glass-card rounded-lg overflow-hidden group">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-body-lg font-bold text-obsidian">Can I upgrade my plan later?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            Absolutely. You can scale your plan as your agency grows. Price adjustments will be prorated within your billing cycle.
+                        </div>
+</details>
+<details class="glass-card rounded-lg overflow-hidden group">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-body-lg font-bold text-obsidian">Is there a free trial available?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            Yes, the Professional plan comes with a 14-day free trial. No commitment required, and you can cancel anytime.
+                        </div>
+</details>
+<details class="glass-card rounded-lg overflow-hidden group">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-body-lg font-bold text-obsidian">Do you support all Nigerian banks?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            Yes, our secure payment gateway supports all major commercial banks in Nigeria, facilitating seamless local transactions.
+                        </div>
+</details>
+<details class="glass-card rounded-lg overflow-hidden group">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-body-lg font-bold text-obsidian">Can I manage international vendors?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            While built for the local market, EventSense supports multi-currency inputs, allowing you to manage and track payments for international vendors effectively.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Closing CTA -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-[0.03] pointer-events-none"></div>
+<div class="max-w-container-max mx-auto relative z-10">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-obsidian mb-8">
+                    Ready to elevate your planning experience?
+                </h2>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-body-lg font-bold shadow-xl hover:shadow-2xl transition-all active:scale-95">
+                        Book a Private Demo
+                    </button>
+<a class="font-body-md text-primary font-bold hover:underline decoration-primary/30 py-2" href="#">
+                        View All Features
+                    </a>
+</div>
+</div>
+</section>
+<!-- Bottom Graphic (Decorative) -->
+<div class="w-full h-96 relative overflow-hidden">
+<div class="absolute inset-0 grayscale opacity-20" data-alt="A luxurious Nigerian wedding reception ballroom at golden hour, featuring tall floral arrangements, opulent table settings with gold cutlery, and soft, ambient candlelight. The perspective is wide and cinematic, capturing the warmth and high-end hospitality of an elite Lagos event space. The color palette is rich in cream, gold, and deep teal accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAB9zJQGIRiGAMm2xTaG-q1Ln6mMH--3lCqc6UQ8Z29nrsjnCDo5yIo201vbfDiumjNue4D5Co75IjZMFt7qUUH2cfSiQvFjDLqOAUrGDwnryG1JLr0ydfXWRL64bwC2z_CZkoZa9SCwo0XBn49pRt1ZOWmbHUQcB-M6mlgs6Zxgr4K589gHvm3DPeDj3ryCKSgc3npwiHLCBx1TBg38wA48kKM3vAmAHDINm-wS9Gc5dcfrbSu7Fr50lgy6i9Ub0Uag2tUTZc8ZgY7')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-16 pb-8 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter items-start">
+<div>
+<a href="/"><div class="font-display-lg text-display-lg text-primary mb-4">EventSense</div></a>
+<p class="font-body-md text-on-surface-variant mb-8">Elevated Event Intelligence for the Nigerian Market.</p>
+</div>
+<div class="grid grid-cols-2 gap-8 md:text-right">
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-all" href="#">Contact Us</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-all" href="#">Book a Demo</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-all" href="#">Privacy Policy</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-16 pt-8 border-t border-outline-variant/5 text-on-surface-variant font-body-md opacity-70">
+            © 2024 EventSense. Elevated Event Intelligence. A product of Marka Event Fulfillment.
+        </div>
+</footer>
+<script>
+        // Smooth reveal interaction for details
+        document.querySelectorAll('details').forEach((el) => {
+            const summary = el.querySelector('summary');
+            const content = el.querySelector('div');
+
+            summary.addEventListener('click', (e) => {
+                if (el.open) {
+                    e.preventDefault();
+                    content.classList.add('opacity-0', '-translate-y-2');
+                    setTimeout(() => {
+                        el.open = false;
+                        content.classList.remove('opacity-0', '-translate-y-2');
+                    }, 200);
+                }
+            });
+        });
+
+        // Sticky nav backdrop transition
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('header');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+
+
+</body></html>

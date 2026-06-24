@@ -1,0 +1,385 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vendor Dashboard | EventSense</title>
+<!-- Google Fonts: Hanken Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dadff3",
+                    "tertiary-container": "#cca72f",
+                    "on-surface-variant": "#3d4949",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-dim": "#dbdad5",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-container-highest": "#e4e2dd",
+                    "surface-bright": "#fbf9f4",
+                    "secondary-fixed": "#dde2f6",
+                    "outline": "#6d7979",
+                    "on-primary-container": "#f3fffe",
+                    "primary-container": "#008282",
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "on-tertiary-container": "#4e3d00",
+                    "surface-container-high": "#eae8e3",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6ad7d7",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "inverse-surface": "#30312e",
+                    "primary-fixed": "#88f4f3",
+                    "outline-variant": "#bcc9c8",
+                    "secondary": "#585e6f",
+                    "on-surface": "#1b1c19",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "surface": "#fbf9f4",
+                    "background": "#fbf9f4",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary-fixed": "#002020",
+                    "surface-variant": "#e4e2dd",
+                    "surface-tint": "#006a6a",
+                    "surface-container": "#f0eee9",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "primary": "#006767",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f5f3ee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "base-unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F9F7F2; /* Custom warm background from style guidance */
+            font-family: 'Hanken Grotesk', sans-serif;
+            color: #1b1c19;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-chip {
+            @apply px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bcc9c8;
+            border-radius: 10px;
+        }
+    </style>
+    <script src="js/auth-guard.js"></script>
+</head>
+<body class="flex min-h-screen overflow-x-hidden">
+<!-- Main Content Area -->
+<main class="flex-1 min-h-screen pb-12">
+<!-- TopAppBar Component (Shared) -->
+<header class="fixed top-0 right-0 left-0 h-16 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<nav class="flex items-center gap-2 text-label-caps font-label-caps text-outline">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span>/</span>
+<span class="text-primary font-bold">My Assignments</span>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-outline cursor-pointer group-hover:text-primary">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">help</span>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged Nigerian man with a warm smile, wearing a modern embroidered traditional outfit. The lighting is golden-hour soft, creating a premium and trustworthy vibe. The background is a blurred high-end event space with warm bokeh lights, aligning with the EventSense brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9SsEMZhz0Q1sjawqrHGGYy7p-0Q16Z8SLoz8fTPA4Y8qC7g_CkRcWPtRQJDgIXXW5go4CDZP2i4sMPYP9y_idOFD69HKGMU4pQVVm0e3U8ZHY6UYoKzCYnPAruBqEIW7EdhI-veZLy-MtXn71QJF5lTfslNXA-Q7-Uuy4xScQ7f4QbC28JCSvpJSFgNmVe2acqCnsYOtDADQRbhBj_qIzY2VDe7Ff_NJhzkAL9vOWE08oFUISHYgAd2XTt410XJCEsAexJK0dcg-J">
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<section class="mt-24 px-gutter max-w-container-max mx-auto">
+<!-- Hero / Intro -->
+<div class="mb-12">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Vendor Central</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Manage your upcoming assignments, update delivery statuses, and track your financial milestones in real-time.</p>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Assigned Events (Large Section) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Assigned Events</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-white rounded-full border border-outline-variant/20 text-label-caps font-label-caps text-primary hover:bg-primary/5 transition-colors">Export List</button>
+</div>
+</div>
+<!-- Assignments Table/Cards -->
+<div class="glass-card rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary/5">
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline">Event Name</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline">Date</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline">Role</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10" id="assignments-tbody">
+<tr><td class="px-6 py-5 text-center text-on-surface-variant" colspan="4">Loading assignments...</td></tr>
+</tbody>
+</table>
+</div>
+<!-- Payment Records Table -->
+<div class="pt-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Payment Records</h3>
+<button class="text-primary font-label-caps text-label-caps hover:underline">View All Records</button>
+</div>
+<div class="glass-card rounded-lg p-1">
+<table class="w-full text-left">
+<thead class="border-b border-outline-variant/10">
+<tr>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline">Date</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline">Ref ID</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline">Amount (₦)</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-outline text-right">Status</th>
+</tr>
+</thead>
+<tbody id="payments-tbody">
+<tr><td class="px-6 py-4 text-center text-on-surface-variant" colspan="4">Loading payments...</td></tr>
+</tbody>
+</table>
+<p id="status-update-note" class="hidden px-6 py-3 text-error text-xs text-center"></p>
+</div>
+</div>
+</div>
+<!-- Pricing History & Insights (Sidebar Sidebar) -->
+<div class="space-y-8">
+<!-- Pricing Trends Card -->
+<div class="glass-card rounded-lg p-6 relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-label-caps text-label-caps text-outline mb-4">Pricing History</h4>
+<div class="flex items-end gap-2 mb-6">
+<span class="font-currency-display text-currency-display text-primary">₦0</span>
+<span class="text-on-primary-fixed-variant font-bold text-xs mb-2">Total Earnings YTD</span>
+</div>
+</div>
+<!-- Atmospheric Abstract Background -->
+<div class="absolute -bottom-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Quick Support -->
+<div class="rounded-lg p-6 bg-secondary-container/40 border border-secondary-container flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary mb-2">Need Help?</h4>
+<p class="text-xs text-on-secondary-container mb-4">Your dedicated Event Success Manager is just a click away for billing or schedule issues.</p>
+<button class="w-full py-2 border border-primary text-primary font-label-caps text-[10px] rounded-full hover:bg-white/50 transition-colors">Chat Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Button (FAB) - Suppression Logic applies (Hidden on Dashboard) -->
+</main>
+<!-- Overlay Micro-interactions -->
+    <script src="js/api.js"></script>
+    <script>
+        // Simple ripple effect or interaction feedback
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function(e) {
+                this.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', function(e) {
+                this.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', function(e) {
+                this.classList.remove('scale-95');
+            });
+        });
+
+        // Search Bar Focus Effect (Mock)
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.classList.add('bg-white/95');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.remove('bg-white/95');
+            }
+        });
+
+        async function loadVendorDashboard() {
+            var profile = null;
+            try {
+                profile = await apiFetch('/vendor/profile');
+                document.querySelector('.font-display-lg.text-display-lg').textContent = 'Welcome, ' + (profile.name || '');
+            } catch (err) {
+                console.error('Profile load failed:', err);
+                document.querySelector('.font-display-lg.text-display-lg').textContent = 'Welcome';
+            }
+
+            try {
+                var allocations = await apiFetch('/vendor/allocations');
+                document.querySelector('.font-currency-display.text-currency-display.text-primary').textContent = formatCurrency(
+                    allocations.reduce(function(s, a) { return s + parseFloat(a.allocated_cost || 0); }, 0)
+                );
+            } catch (err) {
+                console.error('Allocations load failed:', err);
+            }
+
+            var tbody = document.getElementById('assignments-tbody');
+            try {
+                var assignments = await apiFetch('/vendor/assignments');
+                if (tbody) {
+                    if (!assignments || assignments.length === 0) {
+                        tbody.innerHTML = '<tr><td class="px-6 py-5 text-center text-on-surface-variant" colspan="4">No assignments yet.</td></tr>';
+                    } else {
+                        var html = '';
+                        var icons = ['celebration', 'business_center', 'cake', 'event', 'star', 'music_note', 'security', 'group', 'light', 'local_bar'];
+                        for (var i = 0; i < assignments.length; i++) {
+                            var a = assignments[i];
+                            var icon = icons[i % icons.length];
+                            var statusColors = {
+                                'pending': { bg: 'bg-error-container/20', text: 'text-error', sel: 'bg-error-container/20 text-error' },
+                                'in_progress': { bg: 'bg-secondary-container/20', text: 'text-primary', sel: 'bg-secondary-container/20 text-primary' },
+                                'completed': { bg: 'bg-primary/10', text: 'text-primary', sel: 'bg-primary/10 text-primary' }
+                            };
+                            var sc = statusColors[a.status] || statusColors['pending'];
+                            html += '<tr class="hover:bg-white/40 transition-colors group">';
+                            html += '<td class="px-6 py-5"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-secondary-container/50 flex items-center justify-center text-primary"><span class="material-symbols-outlined">' + icon + '</span></div><div><div class="font-body-md text-body-md font-bold">' + a.event_name + '</div></div></div></td>';
+                            html += '<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">' + formatDate(a.event_date) + '</td>';
+                            html += '<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">' + a.role + '</td>';
+                            html += '<td class="px-6 py-5 text-right">';
+                            html += '<select class="' + sc.sel + ' border-none rounded-full px-4 py-1 text-xs font-bold focus:ring-2 cursor-pointer transition-all" data-assignment-id="' + a.id + '" onchange="updateAssignmentStatus(this)">';
+                            html += '<option value="pending"' + (a.status === 'pending' ? ' selected' : '') + '>Pending</option>';
+                            html += '<option value="in_progress"' + (a.status === 'in_progress' ? ' selected' : '') + '>In Progress</option>';
+                            html += '<option value="completed"' + (a.status === 'completed' ? ' selected' : '') + '>Completed</option>';
+                            html += '</select></td></tr>';
+                        }
+                        tbody.innerHTML = html;
+                    }
+                }
+            } catch (err) {
+                console.error('Assignments load failed:', err);
+                if (tbody) tbody.innerHTML = '<tr><td class="px-6 py-5 text-center text-error" colspan="4">Failed to load assignments.</td></tr>';
+            }
+
+            var ptbody = document.getElementById('payments-tbody');
+            try {
+                var payments = await apiFetch('/vendor/payments');
+                if (ptbody) {
+                    if (!payments || payments.length === 0) {
+                        ptbody.innerHTML = '<tr><td class="px-6 py-4 text-center text-on-surface-variant" colspan="4">No payment records yet.</td></tr>';
+                    } else {
+                        var ph = '';
+                        for (var j = 0; j < payments.length; j++) {
+                            var p = payments[j];
+                            var isPaid = p.status === 'paid';
+                            ph += '<tr class="border-b border-outline-variant/5">';
+                            ph += '<td class="px-6 py-4 font-body-md text-body-md">' + p.date + '</td>';
+                            ph += '<td class="px-6 py-4 font-body-md text-body-md text-outline">#' + p.reference + '</td>';
+                            ph += '<td class="px-6 py-4 font-body-md text-body-md font-bold">' + formatCurrency(p.amount) + '</td>';
+                            ph += '<td class="px-6 py-4 text-right"><span class="status-chip ' + (isPaid ? 'bg-primary/10 text-primary' : 'bg-tertiary-container/30 text-on-tertiary-container') + '">' + (isPaid ? 'Paid' : 'Pending') + '</span></td>';
+                            ph += '</tr>';
+                        }
+                        ptbody.innerHTML = ph;
+                    }
+                }
+            } catch (err) {
+                console.error('Payments load failed:', err);
+                if (ptbody) ptbody.innerHTML = '<tr><td class="px-6 py-4 text-center text-error" colspan="4">Failed to load payments.</td></tr>';
+            }
+        }
+
+        async function updateAssignmentStatus(sel) {
+            var id = sel.getAttribute('data-assignment-id');
+            var status = sel.value;
+            try {
+                await apiFetch('/vendor/assignments/' + id + '/status', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: status })
+                });
+            } catch (err) {
+                console.error('Status update failed:', err);
+                var note = document.getElementById('status-update-note');
+                if (note) {
+                    note.textContent = 'Status update failed. Please try again.';
+                    note.classList.remove('hidden');
+                    setTimeout(function() { note.classList.add('hidden'); }, 4000);
+                }
+            }
+        }
+
+        function formatDate(isoStr) {
+            if (!isoStr) return '';
+            var d = new Date(isoStr + 'T00:00:00');
+            var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+        }
+
+        loadVendorDashboard();
+    </script>
+</body></html>

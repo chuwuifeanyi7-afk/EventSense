@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Detail | EventSense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #fbf9f4;
+            color: #1b1c19;
+            margin: 0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#dadff3",
+                        "tertiary-container": "#cca72f",
+                        "on-surface-variant": "#3d4949",
+                        "surface-dim": "#dbdad5",
+                        "outline": "#6d7979",
+                        "primary-container": "#008282",
+                        "surface-container-high": "#eae8e3",
+                        "surface-container-highest": "#e4e2dd",
+                        "primary": "#006767",
+                        "on-primary": "#ffffff",
+                        "surface": "#fbf9f4",
+                        "background": "#fbf9f4",
+                        "outline-variant": "#bcc9c8",
+                        "on-surface": "#1b1c19"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "base-unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface/60 backdrop-blur-xl border-r border-outline-variant/10 flex flex-col py-base-unit z-50">
+<div class="px-6 py-8">
+<a href="/"><h1 class="font-headline-sm text-headline-sm font-bold text-primary">EventSense</h1></a>
+<p class="text-[10px] uppercase tracking-widest text-outline mt-1">Premium Event Management</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Event-list.html">
+<span class="material-symbols-outlined">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Vendor-list.html">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-body-md text-body-md">Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-r-4 border-primary bg-secondary-container/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-body-md text-body-md">Vendor Detail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Budget-Estimates.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Budget Estimates</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Analytics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+<div class="px-3 pb-8">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200 rounded-lg" href="Profile.html">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-body-md text-body-md">Profile</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-4">
+<nav class="flex items-center text-label-caps text-outline">
+<a class="hover:text-primary transition-colors" href="Dashboard.html">HOME</a>
+<span class="mx-2">/</span>
+<a class="hover:text-primary transition-colors" href="Vendor-list.html">VENDORS</a>
+<span class="mx-2">/</span>
+<span class="text-primary font-bold" id="vendor-breadcrumb">VENDOR</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">help</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a business user in their late 30s, wearing smart-casual professional attire. The lighting is warm and natural, suggesting a high-end office environment with a soft-focus background. The image is color-graded with golden tones to match the premium fintech aesthetic of EventSense." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi6xdS8CJfsDj3S3atg-a_pXhiVVSRNko4RfH8g2bZ_cZUqaPHBwqajrvY814OcPMfhF1jvTyDTBNXm0d120otO4y4RnNTU2D27XeAUt74d-HrdfItAtEkP1Vdq6ykxXTfj-7IcTnXUJ3DOodjBazlOAfqPXvjWKvl_lINHXXNiK5r8Y_rgsphXwFhOXhhlysMmvCaDL6AyQfRYOl4DuKoPLpUkqKT-4u7IzVvFud6RRGnqFoXCsDABlKFqmR6BtCNggv4YpF2swGc"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 pb-12 px-margin-desktop">
+<!-- Header Section -->
+<section class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 bg-primary-container text-on-primary rounded-full text-label-caps" id="vendor-category">CATEGORY</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface" id="vendor-name">Vendor Name</h2>
+<p class="text-on-surface-variant mt-2 max-w-xl" id="vendor-description">Loading vendor details...</p>
+</div>
+<div class="flex gap-4">
+<button onclick="bookVendor()" class="px-8 py-3 bg-primary text-on-primary rounded-full font-bold hover:shadow-lg transition-all active:scale-95">Book Vendor</button>
+<button class="px-8 py-3 border-2 border-primary text-primary rounded-full font-bold hover:bg-primary/5 transition-all">Download Portfolio</button>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Overall Score Card -->
+<div class="col-span-12 md:col-span-4 glass-card p-8 rounded-xl flex flex-col justify-between">
+<div>
+<p class="font-label-caps text-outline mb-1">OVERALL PERFORMANCE</p>
+<div class="flex items-baseline gap-2">
+<span class="text-[56px] font-extrabold text-primary leading-tight" id="vendor-score">—</span>
+<span class="text-outline font-bold">/ 100</span>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-body-md text-on-surface-variant">Consistency</span>
+<span class="font-bold text-primary" id="vendor-consistency">—</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" id="consistency-bar" style="width: 0%"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-md text-on-surface-variant">Client Rating</span>
+<span class="font-bold text-primary" id="vendor-rating">—/5</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" id="rating-bar" style="width: 0%"></div>
+</div>
+</div>
+</div>
+<!-- Stats Card -->
+<div class="col-span-12 md:col-span-3 glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-secondary-container/40 rounded-full flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h3 class="text-[40px] font-extrabold text-on-surface" id="vendor-completed">—</h3>
+<p class="text-label-caps text-outline">COMPLETED EVENTS</p>
+<div class="mt-4 flex -space-x-2" id="avatar-stack">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Close up of a happy couple at a Nigerian wedding reception, bright warm colors, joyful atmosphere, high quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-GrXHVbHeSYSsCtoo5iM5MjxDsDIJS5hfKmL0F38YrQLlo18m3KfQ-FgWJwmNwXrptVjdhbNt8xv5hfZiou1P235HQD4he7n7KwQqWMfODbVLPAbTGPgu3jM4Yn7qd-Y0Nhfa0DjMzESqct4BlUSbOp7bVjkaTe9dL2GHncWJbQTuy15SZttXD5aWojeWG38tUI18Cd8B810S4c2lcwv-8SDE7Y9km1K6bkQAfLcPtccck4UxWIa4Gr1v2B0PU9Al6Ew-BjgkQm0p"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-slate-300">
+<img class="w-full h-full object-cover" data-alt="A festive table setting at an outdoor event during sunset, warm lighting, elegant glassware and floral centerpieces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC68Q_6ScuVhhb047y6TxbPkd9HyahlXsTtO6Iahso835iAKQXjABEBJXRBHXXveE7xplOhw2CB7ReMytgHPaVyuPafKzkz73YdOqqiqKyZaKUeheufvk_F7giJXimwASJXGjSswpCmvJl7O6-oh9k1nAMHuZ5qSUGgw2m9u1ByrEAtn0p3wzB9pQnhCH_yENhc8ljaDRR53XIthoMYva_jnwZ0MDiyS3BpKdYIfcix6fTAX8H0o-s_Vv8Ajk4omTwi2Wf23IIH0vHz"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-slate-400">
+<img class="w-full h-full object-cover" data-alt="Portrait of a smiling event coordinator with a headset, professional corporate attire, soft blurred background of an event hall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzi1h44aGondBX9tVoNrK7HISJKOAZpQOQeumEkTsUb7VsguMAt5LRPe4O0BY1c4Cd2c_v7tAjxIyd7cThqqoel5Eum93JBloKKExvRTtmAzW87nDfb3mbOVSOqqK78Tuxi4uThymsZccKW4afKg2ASjmfPApUo6FbR-I4oaLNhzx0PU2cLWj0qmgV6MCE7o4TTDyrjOmPeI-fL3FIkY3QjIaSaj-brvSR_DagN0SJ3jcjAy5IKuvfB1fG6Dfofr530UMzr4TX_9Ay"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+49</div>
+</div>
+</div>
+<!-- Reliability Breakdown -->
+<div class="col-span-12 md:col-span-5 glass-card p-8 rounded-xl" id="reliability-section">
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="mt-1 p-2 bg-[#069494]/10 text-[#069494] rounded-lg">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Punctuality</p>
+<p class="text-sm text-on-surface-variant">Arrived early or on-time for 100% of recorded events.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 p-2 bg-[#069494]/10 text-[#069494] rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Quote Accuracy</p>
+<p class="text-sm text-on-surface-variant">Final invoices matched initial estimates within 5% margin.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 p-2 bg-[#069494]/10 text-[#069494] rounded-lg">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Responsive Rating</p>
+<p class="text-sm text-on-surface-variant">Avg. response time: 42 minutes during business hours.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pricing History Chart & Table -->
+<div class="col-span-12 glass-card rounded-xl overflow-hidden" id="pricing-history-section">
+<div class="p-8 border-b border-outline-variant/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h3 class="font-headline-sm text-on-surface">Pricing History</h3>
+<p class="text-sm text-on-surface-variant">Historical data for "Standard Event Decor" package (last 12 months)</p>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-lg border border-outline-variant/20">
+<span class="text-sm font-bold text-on-surface">Avg. Cost:</span>
+<span class="text-lg font-bold text-primary">₦1,250,000</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Chart Side -->
+<div class="p-8 border-r border-outline-variant/10">
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-primary/20 rounded-t-md hover:bg-primary transition-colors cursor-pointer chart-bar" style="height: 60%"></div>
+<span class="text-[10px] text-outline font-bold">JAN</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-primary/20 rounded-t-md hover:bg-primary transition-colors cursor-pointer chart-bar" style="height: 65%"></div>
+<span class="text-[10px] text-outline font-bold">FEB</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-primary/20 rounded-t-md hover:bg-primary transition-colors cursor-pointer chart-bar" style="height: 85%"></div>
+<span class="text-[10px] text-outline font-bold">MAR</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-primary rounded-t-md cursor-pointer chart-bar" style="height: 95%"></div>
+<span class="text-[10px] text-primary font-extrabold">APR</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-primary/20 rounded-t-md hover:bg-primary transition-colors cursor-pointer chart-bar" style="height: 70%"></div>
+<span class="text-[10px] text-outline font-bold">MAY</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-primary/20 rounded-t-md hover:bg-primary transition-colors cursor-pointer chart-bar" style="height: 75%"></div>
+<span class="text-[10px] text-outline font-bold">JUN</span>
+</div>
+</div>
+<p class="text-[11px] text-center text-outline-variant mt-4 italic">Pricing tends to spike during peak wedding season (March - April).</p>
+</div>
+<!-- Table Side -->
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-surface-container-high/50 text-label-caps text-outline">
+<tr>
+<th class="px-6 py-4">Event Date</th>
+<th class="px-6 py-4">Scale</th>
+<th class="px-6 py-4">Final Cost</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-6 py-4 font-bold">Dec 12, 2023</td>
+<td class="px-6 py-4">450 Guests</td>
+<td class="px-6 py-4 text-primary font-bold">₦2,100,000</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-6 py-4 font-bold">Oct 05, 2023</td>
+<td class="px-6 py-4">120 Guests</td>
+<td class="px-6 py-4 text-primary font-bold">₦850,000</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-6 py-4 font-bold">Aug 22, 2023</td>
+<td class="px-6 py-4">300 Guests</td>
+<td class="px-6 py-4 text-primary font-bold">₦1,400,000</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-6 py-4 font-bold">Jun 14, 2023</td>
+<td class="px-6 py-4">250 Guests</td>
+<td class="px-6 py-4 text-primary font-bold">₦1,250,000</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 text-center">
+<button class="text-primary font-bold text-xs hover:underline">View All Historical Data</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Work Preview -->
+<div class="col-span-12 glass-card p-8 rounded-xl">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-sm text-on-surface">Recent Portfolio</h3>
+<button class="text-primary font-bold text-sm flex items-center gap-1">
+                        View All Work <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="group relative rounded-xl overflow-hidden aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A grand ballroom decorated with thousands of white lilies and crystal chandeliers for a luxury wedding. The lighting is ethereal and soft, emphasizing the textures of the floral arrangements. The shot is taken from a wide angle to show the scale of the decoration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWLzF6McyPhS6alItOdHClHLjEqRK649YEAe7c-r_RNddd-ndB6QDXCis6UBWfKBcS6inbM3c5kyxhFqiwAXp4q75-kT-geOX8Kb5zVRa2z4RuwfL8ULWkw7ZJAfplj7lbkBl9zQQLuqa1JjNIM8S_VL4yo4uw05YSRTV3LeyttEjLGv0xmAzEmsmKbE-g4bBNUBEESVLkfGW5Q69WnSeMTAhZ2wQX65OACZCqxvXe__WEOI6AJ2wJJNbgB2yPzCsvvXDghWxgJEt9"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-white font-bold text-sm">The Grand Zenith Wedding</p>
+<p class="text-white/70 text-xs">Lagos, 2024</p>
+</div>
+</div>
+<div class="group relative rounded-xl overflow-hidden aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An intimate outdoor garden ceremony with rustic floral arches and wooden seating. The sun is setting, creating a warm golden-hour glow across the scene. Detailed floral work with local Nigerian flowers is visible. High-end lifestyle photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtK5dIx_xj8LB__Ze03vqrlkf5ywJYdY_CRnecAEK90kpluFo39dNyxHUQcfP3e0ldUs0AEd_wi3m2atDsheRA8hS8Nf1d96rrw3ILzAWARqNjRRGYCwhGBv0Imb7IlYWt6xZ2b5Nfdy9timD4owQOBg24rNhxW4XCeKF1_rHnxs4Fr4ZivK9I44AU4eYvC959RCtwBLg5yRgfovZ20L5yRfFZWx4jA2Nzdv_xXX_fXKUQYt_iRdduOaastTpst1iU3-wEdYrx8AVI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-white font-bold text-sm">Sunset Garden Vows</p>
+<p class="text-white/70 text-xs">Abuja, 2023</p>
+</div>
+</div>
+<div class="group relative rounded-xl overflow-hidden aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A modern corporate gala dinner setting with minimalist and architectural floral installations. Cold-blue and warm-gold lighting contrast against dark table linens. Sharp, crisp focus on the centerpiece arrangements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu7iFf2uTwn1EDcBIuB2FvoJW5rD4hLf3Pkf6I_lyG1IObeWYvDb_HlAglOgF9EAbvwrQsmL7ToymlZ47Vg6zvv-ThZVSC_lBzdbGH9bihIg_ZpWQtoN1y9l0xJaOuevoMCqQbstZHxkBN-uzybWa7kMVh12kGyx7XP0lrEzNVw7ShU2CfQFvBtzkkfp5Ev8u4XRmQ-2c54ht2v-KnalH_rbdaefpLJMgQs0cwBHwvee33LsFSVL44qN-pnwYg6zGKKDLfhxvVk2a5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-white font-bold text-sm">TechnoConnect Gala</p>
+<p class="text-white/70 text-xs">Lagos, 2023</p>
+</div>
+</div>
+</div>
+    </div>
+    </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadVendor);
+
+        function loadVendor() {
+            const params = new URLSearchParams(window.location.search);
+            const vendorId = params.get('id');
+            if (!vendorId) {
+                document.getElementById('vendor-name').textContent = 'No vendor specified';
+                return;
+            }
+
+            apiFetch(`/vendors/${vendorId}`)
+                .then(data => {
+                    if (!data) return;
+                    const v = data.vendor || data;
+
+                    document.title = v.name + ' — EventSense';
+                    document.getElementById('vendor-name').textContent = v.name;
+                    document.getElementById('vendor-breadcrumb').textContent = v.name;
+                    document.getElementById('vendor-category').textContent = v.category;
+
+                    const descMap = {
+                        'Caterers': 'Expert catering services for events of all sizes.',
+                        'Event Centers': 'Premium venues and event spaces.',
+                        'DJs': 'Professional disc jockey and sound services.',
+                        'MCs': 'Experienced master of ceremonies.',
+                        'Lighting and Sound': 'Lighting and sound engineering services.',
+                        'Security': 'Professional security personnel.',
+                        'Ushers': 'Event ushering and coordination services.',
+                        'Decorators': 'Creative decoration and styling services.'
+                    };
+                    document.getElementById('vendor-description').textContent =
+                        descMap[v.category] || 'Professional event service provider.';
+
+                    const score = v.score != null ? v.score : 0;
+                    const scoreEl = document.getElementById('vendor-score');
+                    scoreEl.textContent = Number(score).toFixed(1);
+                    animateCounter(scoreEl, 0, Number(score), 600);
+
+                    const reliability = v.reliability_score != null ? Number(v.reliability_score) : 0;
+                    const pct = Math.round((reliability / 5) * 100);
+                    document.getElementById('vendor-consistency').textContent = pct + '%';
+
+                    const bar1 = document.getElementById('consistency-bar');
+                    if (bar1) bar1.style.width = pct + '%';
+
+                    const rating = v.rating_score != null ? Number(v.rating_score) : 0;
+                    document.getElementById('vendor-rating').textContent = rating.toFixed(1) + '/5';
+
+                    const bar2 = document.getElementById('rating-bar');
+                    if (bar2) bar2.style.width = Math.round((rating / 5) * 100) + '%';
+
+                    document.getElementById('vendor-completed').textContent = '—';
+
+                    // Hide sections that have no backend data
+                    var mockSections = ['avatar-stack', 'reliability-section', 'pricing-history-section'];
+                    for (var i = 0; i < mockSections.length; i++) {
+                        var el = document.getElementById(mockSections[i]);
+                        if (el) el.style.display = 'none';
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('vendor-name').textContent = 'Failed to load vendor';
+                });
+        }
+
+        function bookVendor() {
+            var role = localStorage.getItem('role');
+            if (role === 'vendor') {
+                window.location.href = 'Vendor-Dashboard.html';
+            } else {
+                window.location.href = 'Sign-in.html';
+            }
+        }
+
+        function animateCounter(el, start, end, duration) {
+            const range = end - start;
+            const startTime = performance.now();
+
+            function step(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = (start + range * eased).toFixed(1);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+    </script>
+</body></html>

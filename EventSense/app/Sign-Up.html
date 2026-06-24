@@ -1,0 +1,303 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sign Up | EventSense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .glass-surface {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .micro-border {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        body {
+            background-color: #f9f7f2;
+            font-family: 'Hanken+Grotesk', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#414756",
+                      "secondary": "#585e6f",
+                      "on-tertiary-container": "#4e3d00",
+                      "error-container": "#ffdad6",
+                      "surface": "#fbf9f4",
+                      "secondary-fixed-dim": "#c1c6d9",
+                      "outline": "#6d7979",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "#eae8e3",
+                      "surface-container": "#f0eee9",
+                      "on-surface": "#1b1c19",
+                      "inverse-on-surface": "#f2f1ec",
+                      "on-surface-variant": "#3d4949",
+                      "tertiary-container": "#cca72f",
+                      "surface-tint": "#006a6a",
+                      "primary-container": "#008282",
+                      "tertiary-fixed": "#ffe088",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "surface-container-highest": "#e4e2dd",
+                      "on-error-container": "#93000a",
+                      "primary": "#006767",
+                      "secondary-fixed": "#dde2f6",
+                      "surface-container-low": "#f5f3ee",
+                      "outline-variant": "#bcc9c8",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#5d6273",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#88f4f3",
+                      "on-primary-fixed-variant": "#004f4f",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#fbf9f4",
+                      "on-primary-fixed": "#002020",
+                      "on-tertiary-fixed": "#241a00",
+                      "tertiary": "#735c00",
+                      "inverse-primary": "#6ad7d7",
+                      "primary-fixed-dim": "#6ad7d7",
+                      "background": "#fbf9f4",
+                      "secondary-container": "#dadff3",
+                      "surface-variant": "#e4e2dd",
+                      "inverse-surface": "#30312e",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#1b1c19",
+                      "on-secondary-fixed": "#151b29",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "on-primary-container": "#f3fffe",
+                      "surface-dim": "#dbdad5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "48px",
+                      "container-max": "1280px",
+                      "gutter": "24px",
+                      "base-unit": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Hanken Grotesk"],
+                      "display-lg-mobile": ["Hanken Grotesk"],
+                      "headline-sm": ["Hanken Grotesk"],
+                      "currency-display": ["Hanken Grotesk"],
+                      "label-caps": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation (Shell suppressed for Transactional screen per logic, but brand anchor needed) -->
+<header class="w-full h-20 flex items-center justify-center">
+<a href="/"><div class="font-display-lg text-display-lg tracking-tighter text-primary">EventSense</div></a>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-0 relative overflow-hidden">
+<!-- Background Atmospheric Element -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-1/4 -right-1/4 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-1/4 -left-1/4 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Signup Card -->
+<div class="glass-surface w-full max-w-[480px] rounded-lg p-base-unit md:p-10 z-10 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- Role Toggle -->
+<div class="mb-8">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-4 text-center">I AM AN EVENT...</p>
+<div class="flex p-1 bg-surface-container-low rounded-full micro-border">
+<button class="flex-1 py-2.5 rounded-full font-body-md text-body-md transition-all duration-300 bg-primary text-on-primary shadow-sm" id="role-planner" onclick="selectRole('planner')">
+                        Planner
+                    </button>
+<button class="flex-1 py-2.5 rounded-full font-body-md text-body-md transition-all duration-300 text-on-surface-variant hover:text-primary" id="role-client" onclick="selectRole('client')">
+                        Client
+                    </button>
+<button class="flex-1 py-2.5 rounded-full font-body-md text-body-md transition-all duration-300 text-on-surface-variant hover:text-primary" id="role-vendor" onclick="selectRole('vendor')">
+                        Vendor
+                    </button>
+</div>
+</div>
+<!-- Header -->
+<div class="text-center mb-10">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Create your account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Join the future of Nigerian event management.</p>
+</div>
+<!-- Form -->
+<form class="space-y-6" id="signup-form">
+<div id="signup-error" class="font-body-md text-error text-center"></div>
+<!-- Full Name -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="full-name">FULL NAME</label>
+<div class="relative">
+<input class="w-full px-4 py-4 rounded-xl bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="full-name" placeholder="Adebayo Mensah" type="text">
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="email">EMAIL ADDRESS</label>
+<div class="relative">
+<input class="w-full px-4 py-4 rounded-xl bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="email" placeholder="adebayo@eventos.ng" type="email">
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="password">PASSWORD</label>
+<div class="relative">
+<input class="w-full px-4 py-4 rounded-xl bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="password" placeholder="••••••••" type="password">
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" id="terms" type="checkbox">
+<label class="font-body-md text-body-md text-on-surface-variant leading-tight" for="terms">
+                        I agree to the <a class="text-primary font-bold hover:underline" href="#">Terms of Service</a> and <a class="text-primary font-bold hover:underline" href="#">Privacy Policy</a>.
+                    </label>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-body-lg text-body-lg font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all duration-200" type="submit">
+                    Create Account
+                </button>
+</form>
+<!-- Demo Login Buttons -->
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest text-xs text-center mb-3">Demo Login</p>
+<div class="flex justify-center gap-3 flex-wrap">
+<button onclick="demoLogin('demo_planner')" class="text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">Try as Planner</button>
+<button onclick="demoLogin('demo_client')" class="text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">Try as Client</button>
+<button onclick="demoLogin('demo_vendor')" class="text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">Try as Vendor</button>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-10 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Already have an account? 
+                    <a class="text-primary font-bold hover:underline ml-1" href="Sign-in.html">Sign in</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Page Footer (Minimal for transaction) -->
+<footer class="w-full py-8 text-center mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60"><p data-pm-slice="1 1 []">© 2026 EventSense. A product of Marka Event Fulfillment.</p></p>
+</footer>
+<script>
+        let selectedRole = 'planner';
+
+        function selectRole(role) {
+            selectedRole = role;
+            const roles = ['planner', 'client', 'vendor'];
+            roles.forEach(r => {
+                const btn = document.getElementById(`role-${r}`);
+                if (r === role) {
+                    btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                    btn.classList.remove('text-on-surface-variant');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                    btn.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            const activeBtn = document.getElementById(`role-${role}`);
+            activeBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                activeBtn.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('full-name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('signup-error');
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            if (errorDiv) errorDiv.textContent = '';
+
+            try {
+                const res = await fetch('/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: email.split('@')[0], full_name: name, email, password, role: selectedRole })
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    if (errorDiv) errorDiv.textContent = errData.detail || 'Sign up failed. Please try again.';
+                    btn.disabled = false;
+                    return;
+                }
+                window.location.href = 'Sign-in.html';
+            } catch (err) {
+                if (errorDiv) errorDiv.textContent = 'Network error. Please try again.';
+                btn.disabled = false;
+            }
+        });
+
+        async function demoLogin(username) {
+            const errorDiv = document.getElementById('signup-error');
+            errorDiv.textContent = '';
+            try {
+                const formData = new URLSearchParams();
+                formData.append('username', username);
+                formData.append('password', 'demo123');
+                const res = await fetch('/signin', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formData });
+                if (!res.ok) { errorDiv.textContent = 'Demo account not found. Run seed script.'; return; }
+                const data = await res.json();
+                localStorage.setItem('access_token', data.access_token);
+                localStorage.setItem('role', data.role);
+                if (data.role === 'client') { window.location.href = 'Client-Dashboard.html'; }
+                else if (data.role === 'vendor') { window.location.href = 'Vendor-Dashboard.html'; }
+                else { window.location.href = 'Dashboard.html'; }
+            } catch (err) {
+                errorDiv.textContent = 'Network error.';
+            }
+        }
+
+        const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

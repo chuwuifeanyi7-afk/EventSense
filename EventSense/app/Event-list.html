@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Events - EventSense Premium Event Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Shared Style & Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dadff3",
+                    "tertiary-container": "#cca72f",
+                    "on-surface-variant": "#3d4949",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-dim": "#dbdad5",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-container-highest": "#e4e2dd",
+                    "surface-bright": "#fbf9f4",
+                    "secondary-fixed": "#dde2f6",
+                    "outline": "#6d7979",
+                    "on-primary-container": "#f3fffe",
+                    "primary-container": "#008282",
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "on-tertiary-container": "#4e3d00",
+                    "surface-container-high": "#eae8e3",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6ad7d7",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "inverse-surface": "#30312e",
+                    "primary-fixed": "#88f4f3",
+                    "outline-variant": "#bcc9c8",
+                    "secondary": "#585e6f",
+                    "on-surface": "#1b1c19",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "surface": "#fbf9f4",
+                    "background": "#fbf9f4",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary-fixed": "#002020",
+                    "surface-variant": "#e4e2dd",
+                    "surface-tint": "#006a6a",
+                    "surface-container": "#f0eee9",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "primary": "#006767",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f5f3ee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "base-unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #F9F7F2;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-nav-border {
+            border-right: 4px solid #006767;
+        }
+        /* Custom scrollbar for better aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bcc9c8;
+            border-radius: 10px;
+        }
+    </style>
+    <script src="js/auth-guard.js"></script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-white/60 backdrop-blur-xl border-r border-outline-variant/10 shadow-sm flex flex-col py-8 z-50">
+<div class="px-6 mb-10">
+<a href="/"><h1 class="font-headline-sm text-headline-sm font-bold text-primary">EventSense</h1></a>
+<p class="text-[11px] font-label-caps text-outline tracking-widest uppercase">Premium Event Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+                    <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200" href="Dashboard.html">
+                        <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                        <span class="font-body-md text-body-md">Dashboard</span>
+                    </a>
+<!-- ACTIVE TAB: Events -->
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold active-nav-border bg-secondary-container/20" href="#">
+<span class="material-symbols-outlined" data-icon="event" style="font-variation-settings: 'FILL' 1;">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+                    <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200" href="Vendor-list.html">
+                        <span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+                        <span class="font-body-md text-body-md">Vendors</span>
+                    </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200" href="Budget-Estimates.html">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Budget Estimates</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-secondary-container/30 transition-colors duration-200" href="Analytics.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+<div class="px-6 pt-4 mt-auto border-t border-outline-variant/10">
+                    <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-all duration-200" href="Profile.html">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span class="font-body-md text-body-md">Profile</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 text-on-surface-variant hover:text-primary transition-colors" href="#" onclick="localStorage.clear(); window.location.href='Sign-in.html';">
+                        <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        <span class="font-body-md text-body-md">Sign Out</span>
+                    </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-12 z-40">
+<div class="flex items-center gap-4">
+<nav class="flex text-on-surface-variant font-body-md text-sm gap-2">
+<span class="opacity-60">Home</span>
+<span class="opacity-40">/</span>
+<span class="text-primary font-bold">Events</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border border-outline-variant/30 rounded-full px-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary focus:outline-none transition-all" placeholder="Search events..." type="text">
+<span class="material-symbols-outlined absolute right-3 top-1.5 text-outline text-lg" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a sophisticated Nigerian event planner in a bright, warm office. She is wearing a modern silk blouse in a soft earth tone. The background is slightly out of focus, showing a glimpse of a well-organized mood board and elegant decor samples, suggesting high-end hospitality and meticulous attention to detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWsQtRvgaITvnY2uE3jNeV8JHllgp3i79TnnvgyhBTK_eyvNaEe8NsxCkWsaRprCYYSF8x6Bhh6DD4T1WiApR-bRs9utUEvlRNiZfWgabex6c6o135bPPSWKAHe4rnzu4B6lYWpGkXP8pHEK_H3f8NdV1HUniDedH42xSgfpf6umDLpTZtY_MpQwif6T8SBh4RypCet7gz5mORmOEUnDgVuzNOlgLQkYhTiK89DWuoH5I9XNl-G4ArXcq8GYI0labl0PdoMdaKvGh_">
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-12 pb-16 max-w-7xl mx-auto">
+<!-- Welcome Header -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">All Events</h2>
+<p class="text-on-surface-variant mt-2 font-body-lg">Manage and track your upcoming celebrations across Nigeria.</p>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2" onclick="window.location.href='Create-event.html'">
+                            <span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Create New Event
+                        </button>
+</div>
+<!-- Filters Section -->
+<section class="glass-card rounded-xl p-6 mb-8 flex flex-wrap gap-6 items-center">
+<div class="flex flex-col gap-2 min-w-[200px]">
+<label class="font-label-caps text-outline ml-1">STATUS</label>
+<div class="relative">
+                            <select id="filter-status" class="appearance-none w-full bg-surface-container-low border border-outline-variant/40 rounded-lg px-4 py-2.5 font-body-md focus:border-primary focus:ring-0 cursor-pointer">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Planning</option>
+<option>Completed</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 min-w-[200px]">
+<label class="font-label-caps text-outline ml-1">EVENT TYPE</label>
+<div class="relative">
+                            <select id="filter-type" class="appearance-none w-full bg-surface-container-low border border-outline-variant/40 rounded-lg px-4 py-2.5 font-body-md focus:border-primary focus:ring-0 cursor-pointer">
+<option>All Types</option>
+<option>Wedding</option>
+<option>Funeral</option>
+<option>Birthday</option>
+<option>Corporate</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<label class="font-label-caps text-outline ml-1">SEARCH CLIENT</label>
+<div class="relative">
+<input id="filter-client" class="w-full bg-surface-container-low border border-outline-variant/40 rounded-lg px-4 py-2.5 font-body-md focus:border-primary focus:ring-0" placeholder="Enter name..." type="text">
+</div>
+</div>
+<div class="flex items-end h-full mt-6">
+<button id="clear-filters" class="text-primary font-bold flex items-center gap-1 px-4 py-2 hover:bg-primary-container/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        Clear Filters
+                    </button>
+</div>
+</section>
+<!-- Sortable Table Card -->
+<div class="glass-card rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/40">
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20">
+<div class="flex items-center gap-2 cursor-pointer hover:text-primary">
+                                        Event Name <span class="material-symbols-outlined text-xs" data-icon="unfold_more">unfold_more</span>
+</div>
+</th>
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20">Type</th>
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20">Client</th>
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20">Guests</th>
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20 text-right">Budget Ceiling (₦)</th>
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20">Status</th>
+<th class="px-6 py-5 font-label-caps text-outline border-b border-outline-variant/20 text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">The Adeleke Nuptials</div>
+<div class="text-xs text-outline">Oct 24, 2024 • Lagos Island</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/40 text-on-secondary-fixed-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Wedding</span>
+</td>
+<td class="px-6 py-4 font-body-md">Chief Kunle Adeleke</td>
+<td class="px-6 py-4 font-body-md">1,200</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">45,000,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-[#069494] font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#069494]"></span> Planning
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Oba Oloyede Celebration</div>
+<div class="text-xs text-outline">Nov 12, 2024 • Ibadan</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-container/20 text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Birthday</span>
+</td>
+<td class="px-6 py-4 font-body-md">Princess Folake Oloyede</td>
+<td class="px-6 py-4 font-body-md">850</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">12,500,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-primary font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Dr. Chukwuma Memorial</div>
+<div class="text-xs text-outline">Sep 05, 2024 • Enugu</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Funeral</span>
+</td>
+<td class="px-6 py-4 font-body-md">Chukwuma Family</td>
+<td class="px-6 py-4 font-body-md">500</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">8,200,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-outline font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Completed
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">FinTech Summit Dinner</div>
+<div class="text-xs text-outline">Dec 01, 2024 • Eko Hotels</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary-container/20 text-on-primary-container text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Corporate</span>
+</td>
+<td class="px-6 py-4 font-body-md">Vantage Capital</td>
+<td class="px-6 py-4 font-body-md">300</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">15,000,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-[#069494] font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#069494]"></span> Planning
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Ibrahim &amp; Amina Nikah</div>
+<div class="text-xs text-outline">Jan 15, 2025 • Abuja</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/40 text-on-secondary-fixed-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Wedding</span>
+</td>
+<td class="px-6 py-4 font-body-md">Alhaji Musa Ibrahim</td>
+<td class="px-6 py-4 font-body-md">2,500</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">75,000,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-[#069494] font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#069494]"></span> Planning
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">The Zenith Gala</div>
+<div class="text-xs text-outline">Oct 10, 2024 • Victoria Island</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary-container/20 text-on-primary-container text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Corporate</span>
+</td>
+<td class="px-6 py-4 font-body-md">Zenith Bank PLC</td>
+<td class="px-6 py-4 font-body-md">600</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">28,000,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-primary font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Mummy G's 70th</div>
+<div class="text-xs text-outline">Nov 28, 2024 • Lekki Phase 1</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-container/20 text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Birthday</span>
+</td>
+<td class="px-6 py-4 font-body-md">Dr. Tunde George</td>
+<td class="px-6 py-4 font-body-md">400</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">5,500,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-[#069494] font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#069494]"></span> Planning
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Chief Okeke's Send-off</div>
+<div class="text-xs text-outline">Aug 12, 2024 • Port Harcourt</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Funeral</span>
+</td>
+<td class="px-6 py-4 font-body-md">Okeke Dynasty</td>
+<td class="px-6 py-4 font-body-md">1,500</td>
+<td class="px-6 py-4 font-body-md text-right tabular-nums">22,000,000</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-outline font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Completed
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-surface-container-low/50 flex justify-between items-center border-t border-outline-variant/10">
+<p class="text-sm text-outline font-body-md" id="pagination-text">Loading events…</p>
+<div class="flex items-center gap-2" id="pagination-controls">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</button>
+<button class="w-10 h-10 rounded-full hover:bg-primary/10 flex items-center justify-center font-bold">2</button>
+<button class="w-10 h-10 rounded-full hover:bg-primary/10 flex items-center justify-center font-bold">3</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight (Bento small piece) -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-6 rounded-xl border-l-4 border-primary">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="font-label-caps text-outline">PROJECTED REVENUE</p>
+<p class="font-headline-sm text-headline-sm text-on-surface" id="stat-revenue">₦0</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-tertiary-container">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container/10 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div>
+<p class="font-label-caps text-outline">TOTAL GUEST LOAD</p>
+<p class="font-headline-sm text-headline-sm text-on-surface" id="stat-guests">0</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-outline">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-outline/10 rounded-full flex items-center justify-center text-outline">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-label-caps text-outline">AVG. COMPLETION RATE</p>
+<p class="font-headline-sm text-headline-sm text-on-surface" id="stat-completion">—</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+    <script src="js/api.js"></script>
+    <script>
+        document.querySelectorAll('th').forEach(header => {
+            header.addEventListener('click', () => {
+                const icon = header.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.textContent = icon.textContent === 'unfold_more' ? 'arrow_downward' : 
+                                      icon.textContent === 'arrow_downward' ? 'arrow_upward' : 'unfold_more';
+                }
+            });
+        });
+
+        const searchInput = document.querySelector('input[placeholder="Search events..."]');
+        searchInput?.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+        });
+        searchInput?.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+
+        let rawEvents = [];
+        let allEvents = [];
+        let currentPage = 1;
+        const pageSize = 10;
+
+        function applyFilters() {
+            const statusVal = document.getElementById('filter-status').value;
+            const typeVal = document.getElementById('filter-type').value;
+            const clientVal = document.getElementById('filter-client').value.toLowerCase().trim();
+            allEvents = rawEvents.filter(e => {
+                if (statusVal !== 'All Statuses' && (e.status || 'Active') !== statusVal) return false;
+                if (typeVal !== 'All Types' && e.event_type !== typeVal) return false;
+                if (clientVal && !(e.created_by || '').toLowerCase().includes(clientVal)) return false;
+                return true;
+            });
+            currentPage = 1;
+            renderTable(1);
+        }
+
+        function renderTable(page) {
+            const tbody = document.querySelector('tbody');
+            const paginationText = document.querySelector('.glass-card .text-sm.text-outline');
+            const totalPages = Math.ceil(allEvents.length / pageSize) || 1;
+            const start = (page - 1) * pageSize;
+            const pageEvents = allEvents.slice(start, start + pageSize);
+
+            if (tbody && allEvents.length > 0) {
+                tbody.innerHTML = pageEvents.map(e => `
+                    <tr class="hover:bg-white/40 transition-colors group">
+                        <td class="px-6 py-4">
+                            <div class="font-bold text-on-surface">${e.name}</div>
+                            <div class="text-xs text-outline">${e.event_date || ''} • ${e.guest_count} guests</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="bg-secondary-container/40 text-on-secondary-fixed-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">${e.event_type}</span>
+                        </td>
+                        <td class="px-6 py-4 font-body-md">${e.created_by || '—'}</td>
+                        <td class="px-6 py-4 font-body-md">${e.guest_count}</td>
+                        <td class="px-6 py-4 font-body-md text-right tabular-nums">${Number(e.total_budget).toLocaleString()}</td>
+                        <td class="px-6 py-4">
+                            <span class="flex items-center gap-1.5 text-primary font-bold text-xs">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Active
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-all" onclick="window.location.href='Event-detail&optimization.html?id=${e.id}'">
+                                <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+                if (paginationText) paginationText.textContent = `Showing ${start + 1} to ${Math.min(start + pageSize, allEvents.length)} of ${allEvents.length} events`;
+            } else if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-outline">No events found</td></tr>';
+                if (paginationText) paginationText.textContent = 'No events';
+            }
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const container = document.querySelector('#pagination-controls');
+            if (!container) return;
+            const prevBtn = container.querySelector('button:first-child');
+            const nextBtn = container.querySelector('button:last-child');
+            let pageBtns = container.querySelectorAll('button:not(:first-child):not(:last-child)');
+            pageBtns.forEach(b => b.remove());
+
+            for (let i = 1; i <= Math.min(totalPages, 2); i++) {
+                const btn = document.createElement('button');
+                btn.className = `w-10 h-10 rounded-full flex items-center justify-center font-bold transition-colors ${i === currentPage ? 'bg-primary text-on-primary' : 'hover:bg-primary/10 border border-outline-variant/30'}`;
+                btn.textContent = i;
+                btn.onclick = () => { currentPage = i; renderTable(i); };
+                container.insertBefore(btn, nextBtn);
+            }
+
+            if (prevBtn) {
+                prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTable(currentPage); } };
+                prevBtn.classList.toggle('opacity-30', currentPage === 1);
+            }
+            if (nextBtn) {
+                nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTable(currentPage); } };
+                nextBtn.classList.toggle('opacity-30', currentPage === totalPages);
+            }
+        }
+
+        async function loadEventList() {
+            try {
+                rawEvents = await apiFetch('/events');
+                rawEvents.sort((a, b) => b.id - a.id);
+
+                var totalBudget = 0, totalGuests = 0, totalActual = 0, countWithActual = 0;
+                for (var i = 0; i < rawEvents.length; i++) {
+                    var e = rawEvents[i];
+                    totalBudget += parseFloat(e.total_budget || 0);
+                    totalGuests += parseInt(e.guest_count || 0);
+                    if (e.actual_cost) { totalActual += parseFloat(e.actual_cost); countWithActual++; }
+                }
+                var revEl = document.getElementById('stat-revenue');
+                if (revEl) revEl.textContent = formatCurrency(totalBudget);
+                var guestEl = document.getElementById('stat-guests');
+                if (guestEl) guestEl.textContent = totalGuests.toLocaleString();
+                var compEl = document.getElementById('stat-completion');
+                if (compEl) {
+                    if (countWithActual > 0 && totalBudget > 0) {
+                        compEl.textContent = ((totalBudget - totalActual) / totalBudget * 100).toFixed(1) + '%';
+                    } else {
+                        compEl.textContent = '—';
+                    }
+                }
+
+                applyFilters();
+            } catch (err) {
+                console.error('Event list load failed:', err);
+                const paginationText = document.querySelector('.glass-card .text-sm.text-outline');
+                if (paginationText) paginationText.textContent = 'Failed to load events';
+            }
+        }
+
+        document.getElementById('filter-status').addEventListener('change', applyFilters);
+        document.getElementById('filter-type').addEventListener('change', applyFilters);
+        document.getElementById('filter-client').addEventListener('input', applyFilters);
+        document.getElementById('clear-filters').addEventListener('click', function() {
+            document.getElementById('filter-status').value = 'All Statuses';
+            document.getElementById('filter-type').value = 'All Types';
+            document.getElementById('filter-client').value = '';
+            applyFilters();
+        });
+
+        loadEventList();
+    </script>
+</body></html>

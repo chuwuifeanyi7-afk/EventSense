@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EventSense | Planner Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dadff3",
+                    "tertiary-container": "#cca72f",
+                    "on-surface-variant": "#3d4949",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-dim": "#dbdad5",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-container-highest": "#e4e2dd",
+                    "surface-bright": "#fbf9f4",
+                    "secondary-fixed": "#dde2f6",
+                    "outline": "#6d7979",
+                    "on-primary-container": "#f3fffe",
+                    "primary-container": "#008282",
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "on-tertiary-container": "#4e3d00",
+                    "surface-container-high": "#eae8e3",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6ad7d7",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "inverse-surface": "#30312e",
+                    "primary-fixed": "#88f4f3",
+                    "outline-variant": "#bcc9c8",
+                    "secondary": "#585e6f",
+                    "on-surface": "#1b1c19",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "surface": "#fbf9f4",
+                    "background": "#fbf9f4",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary-fixed": "#002020",
+                    "surface-variant": "#e4e2dd",
+                    "surface-tint": "#006a6a",
+                    "surface-container": "#f0eee9",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "primary": "#006767",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f5f3ee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "base-unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .dark-hero-gradient {
+            background: linear-gradient(135deg, #1b1c19 0%, #30312e 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bcc9c8;
+            border-radius: 10px;
+        }
+    </style>
+    <script src="js/auth-guard.js"></script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant/10 shadow-sm flex flex-col py-8 z-50">
+<div class="px-6 mb-10">
+<a href="/"><h1 class="font-headline-sm text-headline-sm font-bold text-primary">EventSense</h1></a>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold mt-1">Premium Management</p>
+</div>
+<nav class="flex-grow space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-r-4 border-primary bg-primary-container/5 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+                    <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200" href="Event-list.html">
+                        <span class="material-symbols-outlined">event</span>
+                        <span class="text-body-md font-body-md">Events</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200" href="Vendor-list.html">
+                        <span class="material-symbols-outlined">storefront</span>
+                        <span class="text-body-md font-body-md">Vendors</span>
+                    </a>
+
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200" href="Budget-Estimates.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-body-md font-body-md">Budget Estimates</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-colors duration-200" href="Analytics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-body-md font-body-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pt-6 border-t border-outline-variant/10">
+                <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-all duration-200" href="Profile.html">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span class="font-body-md text-body-md">Profile</span>
+                    </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-secondary-container/30 transition-all rounded-lg" href="#" onclick="localStorage.clear(); window.location.href='Sign-in.html';">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">logout</span>
+                        <span class="text-body-md font-body-md">Sign Out</span>
+                    </a>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-2 text-label-caps font-label-caps text-outline uppercase">
+<span>Home</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Dashboard</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">help</span>
+<button class="bg-primary hover:bg-primary-container text-white px-6 py-2.5 rounded-full font-bold text-body-md flex items-center gap-2 transition-transform active:scale-95 shadow-sm" onclick="window.location.href='Create-event.html'">
+                            <span class="material-symbols-outlined text-[20px]">add</span>
+                            Create New Event
+                        </button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/20">
+<div class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a premium event planner, a middle-aged Nigerian woman with a warm, confident expression. She is dressed in a sophisticated teal blazer with subtle gold accessories. The lighting is soft and golden, characteristic of high-end corporate photography, set against a blurred luxury hotel lobby background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDubu1eY9DELGZgIA76Ws34ijnkL0Vy-d5JztWSQ35YxFoctQPD8b4kSovOnxqAoahYh_WgOldMfJTTAKvhpB_mqFTbEnLiCGCYhaWRZcp9vs0Ccs44YNbNLZif2wcH0UsG0YRSGs2qqsoACP3YIffMRAtrnT0qrUjD5tGjKefh7BmnrOiCZqf-XVEPvhUppoeQJrelLYDAhQqWBHfxZ8XgPu6Ny9qC6gJCSNGB8BXyZ5gs3F6NUngMKWCCAci9IABRgbJbldu_cXBq">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-gutter pb-12 min-h-screen">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Hero Stat Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Dark Hero Card -->
+<div class="lg:col-span-5 dark-hero-gradient p-8 rounded-lg text-white shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+<div>
+<p class="text-label-caps font-label-caps opacity-70 uppercase tracking-[0.2em]">Total Budget Managed</p>
+<h2 class="font-currency-display text-currency-display mt-2">₦145,500,000</h2>
+</div>
+<div class="flex items-center gap-2 mt-4 text-primary-fixed bg-primary-fixed/10 self-start px-3 py-1 rounded-full border border-primary-fixed/20">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-bold text-body-md">+12.4%</span>
+<span class="text-[12px] opacity-70 font-normal ml-1">vs last quarter</span>
+</div>
+</div>
+<!-- Small Stat Cards -->
+<div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-6 rounded-lg flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary bg-primary-fixed/20 p-2 rounded-lg">event_available</span>
+<span class="text-outline text-label-caps font-label-caps">ACTIVE</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm text-on-surface">24</p>
+<p class="text-on-surface-variant font-body-md">Active Events</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-lg flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed/30 p-2 rounded-lg">savings</span>
+<span class="text-outline text-label-caps font-label-caps">EFFICIENCY</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm text-on-surface">18.3%</p>
+<p class="text-on-surface-variant font-body-md">Optimization Savings</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-lg flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant bg-secondary-fixed/50 p-2 rounded-lg">groups</span>
+<span class="text-outline text-label-caps font-label-caps">PARTNERS</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm text-on-surface">142</p>
+<p class="text-on-surface-variant font-body-md">Vendors Onboarded</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Tabbed Interface -->
+<section class="glass-card rounded-lg overflow-hidden border border-outline-variant/10">
+<div class="flex items-center border-b border-outline-variant/10 px-8">
+<button class="py-5 px-6 font-bold text-body-md border-b-2 border-primary text-primary transition-all flex items-center gap-2" id="tab-recent" onclick="switchTab('recent')">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+                        Recent Events
+                    </button>
+<button class="py-5 px-6 font-bold text-body-md border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all flex items-center gap-2" id="tab-cost" onclick="switchTab('cost')">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                        Cost Distribution
+                    </button>
+</div>
+<!-- Tab 1: Recent Events Table -->
+<div class="p-0 overflow-x-auto" id="content-recent">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider">Event Name</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider">Type</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider">Client</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider">Guests</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider">Budget Ceiling</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider">Status</th>
+<th class="px-8 py-4 text-label-caps font-label-caps text-outline uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro shot of vibrant Nigerian wedding floral arrangements including exotic proteas and local greenery. The image is bright with warm sunbeams piercing through, creating a high-end luxury event aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcgn2cMmrHeBLg3dBWbO9Qj67y2DSR_vji24webFtzvzsRs9sTEtW1k_nWS0F2zPqpmht3ZaI4BgyVdky10OK4YJFfroVmqrrrdbGADZwfIM2CyunJ7buKd_qkGwW6XRF1Y61wqlAI2M6Pl3BI_44VGOl2Ysz8-8BKgCJooZ5XLDATnhhREyMgCHUZwvURJBi2c3e_t0T634MkMW8OdVhfFZRTd8LhdS135qaEyIAxIzqwmEfrDP_meFLsbvNgx9i7SvaL_fuTzuvg">
+</div>
+<div>
+<p class="font-bold text-on-surface">The Adewale Nuptials</p>
+<p class="text-[12px] text-outline">Oct 24, 2024 • Lagos</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[12px] font-bold bg-secondary-fixed text-on-secondary-fixed">Wedding</span>
+</td>
+<td class="px-6 py-5 font-medium">Bolanle Adewale</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-outline">person</span>
+<span>850</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold">₦45,000,000</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[12px] font-bold bg-primary-fixed/40 text-on-primary-fixed-variant">Planning</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary font-bold hover:underline text-body-md transition-all">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern high-end birthday setup for a child featuring pastel-colored balloon arches and a sophisticated dessert table. The lighting is soft and airy, reflecting a joyful and upscale celebratory atmosphere in a minimalist interior." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0nC5nkX-1se_gL_hxyyY3irRvMGk5bWF_OEuJCB4zWxX_i5QwsAgfO7rpCnQy9GXf7N14iUl9roUMNBBR2kWN5h0yn2Ji0XFtIERVn15osa7-lbj8VYflpqItN_mCr0S3CzWZJE-Pup-maG-AcnkKIMgwxL2zo6HtlTlM7Q_s6mBKCdIc26AOeFGuBcShmFOrfj518Xh4wrjJ2H_yGXQP9EQpnZyv6KYER9TkmLsEGYhqb4ZyKgMQbYhGSU0j-tThWm_cxn7eZozb">
+</div>
+<div>
+<p class="font-bold text-on-surface">Zainab's 1st Birthday</p>
+<p class="text-[12px] text-outline">Nov 02, 2024 • Abuja</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[12px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">Birthday</span>
+</td>
+<td class="px-6 py-5 font-medium">Dr. Idris Ahmed</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-outline">person</span>
+<span>120</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold">₦8,500,000</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[12px] font-bold bg-on-primary-container text-on-primary-fixed">Active</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary font-bold hover:underline text-body-md transition-all">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A solemn and dignified funeral reception setting with white linens, candlelit tables, and elegant floral tributes. The mood is respectful and peaceful with soft, ambient lighting in a high-end Nigerian banquet hall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEQ6lKHyUgiskoVi4734nKQ9Z7CfVQakviBiNE0jrvzlaYBeAeuchb_s7JAQ6GGtdE7mh9t2rEAvrq0H8hw0p704vHVgCZ0_u4UKeC28NXb1zGAm5Pb_KK0e_dry9xwlBpq145_WWioXiRZ7GM1o2b4fumucaySFRYl9BZ4n7Zt4vGqOZMdpq682XfEeEGRmXzivkjo-ESZ2zltY4s67JWsID9KGkmBxeQJ5DZLReG2q6DOTtglz6hnEajblxUiua6W8kdrehuyS_R">
+</div>
+<div>
+<p class="font-bold text-on-surface">Baba Silva's Celebration of Life</p>
+<p class="text-[12px] text-outline">Oct 12, 2024 • Ibadan</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[12px] font-bold bg-surface-dim text-on-surface-variant">Funeral</span>
+</td>
+<td class="px-6 py-5 font-medium">The Silva Family</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-outline">person</span>
+<span>1,200</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold">₦22,000,000</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[12px] font-bold bg-secondary-container text-on-secondary-container">Completed</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary font-bold hover:underline text-body-md transition-all">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant/10 text-center">
+<a href="Event-list.html" class="text-primary font-bold text-body-md hover:underline inline-flex items-center gap-1">
+                        Show more events
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </a>
+</div>
+<!-- Tab 2: Cost Distribution Chart -->
+<div class="p-12 hidden" id="content-cost">
+<div class="max-w-3xl mx-auto space-y-10">
+<div class="flex justify-between items-end">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Aggregate Category spend</h3>
+<p class="text-on-surface-variant">Cumulative data across all active planning phases</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-caps font-label-caps text-outline">Avg Budget</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="text-label-caps font-label-caps text-outline">Avg Actual</span>
+</div>
+</div>
+</div>
+<div class="space-y-8" id="cost-distribution-rows"></div>
+</div>
+</div>
+</section>
+<!-- Bottom Context Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="glass-card p-8 rounded-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                        Upcoming Deadlines
+                    </h3>
+<div class="space-y-4" id="upcoming-deadlines">
+<p class="text-on-surface-variant text-body-md text-center py-8">No upcoming events</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-lg flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-primary-fixed/20 text-primary rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[32px]">auto_awesome</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Optimization Insight</h3>
+<p id="optimization-insight-text" class="text-on-surface-variant mt-2 max-w-sm">Loading insight…</p>
+<button class="mt-6 border-2 border-primary text-primary px-8 py-2 rounded-full font-bold hover:bg-primary hover:text-white transition-all">Review Opportunity</button>
+</div>
+</section>
+</div>
+</main>
+    <script src="js/api.js"></script>
+    <script>
+        function switchTab(tab) {
+            const btnRecent = document.getElementById('tab-recent');
+            const btnCost = document.getElementById('tab-cost');
+            const contentRecent = document.getElementById('content-recent');
+            const contentCost = document.getElementById('content-cost');
+            if (tab === 'recent') {
+                btnRecent.classList.add('border-primary', 'text-primary');
+                btnRecent.classList.remove('border-transparent', 'text-on-surface-variant');
+                btnCost.classList.add('border-transparent', 'text-on-surface-variant');
+                btnCost.classList.remove('border-primary', 'text-primary');
+                contentRecent.classList.remove('hidden');
+                contentCost.classList.add('hidden');
+            } else {
+                btnCost.classList.add('border-primary', 'text-primary');
+                btnCost.classList.remove('border-transparent', 'text-on-surface-variant');
+                btnRecent.classList.add('border-transparent', 'text-on-surface-variant');
+                btnRecent.classList.remove('border-primary', 'text-primary');
+                contentCost.classList.remove('hidden');
+                contentRecent.classList.add('hidden');
+            }
+        }
+
+        async function loadDashboard() {
+            const results = await Promise.allSettled([
+                apiFetch('/planner/events'),
+                apiFetch('/planner/analytics-summary'),
+                apiFetch('/vendors')
+            ]);
+
+            const events = results[0].status === 'fulfilled' ? results[0].value : [];
+            const analytics = results[1].status === 'fulfilled' ? results[1].value : {};
+            const vendors = results[2].status === 'fulfilled' ? results[2].value : [];
+
+            if (events.length > 0) {
+                const totalBudget = events.reduce((s, e) => s + parseFloat(e.total_budget || 0), 0);
+                const heroH2 = document.querySelector('.dark-hero-gradient h2');
+                if (heroH2) heroH2.textContent = formatCurrency(totalBudget);
+
+                const activeEvents = events.filter(e => e.event_date >= new Date().toISOString().slice(0,10));
+                const statCards = document.querySelectorAll('.glass-card .text-headline-sm');
+                if (statCards[0]) statCards[0].textContent = activeEvents.length;
+
+                const sortedEvents = [...events].sort((a, b) => b.id - a.id);
+                const tbody = document.querySelector('#content-recent tbody');
+                if (tbody) {
+                    tbody.innerHTML = sortedEvents.slice(0, 5).map(e => `
+                        <tr class="hover:bg-white/40 transition-colors group">
+                            <td class="px-8 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-primary font-bold">
+                                        ${e.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-on-surface">${e.name}</p>
+                                        <p class="text-[12px] text-outline">${e.event_date || ''} • ${e.guest_count} guests</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5">
+                                <span class="px-3 py-1 rounded-full text-[12px] font-bold bg-secondary-fixed text-on-secondary-fixed">${e.event_type}</span>
+                            </td>
+                            <td class="px-6 py-5 font-medium">${e.created_by || '—'}</td>
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[18px] text-outline">person</span>
+                                    <span>${e.guest_count}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-bold">${formatCurrency(e.total_budget)}</td>
+                            <td class="px-6 py-5">
+                                <span class="px-3 py-1 rounded-full text-[12px] font-bold bg-primary-fixed/40 text-on-primary-fixed-variant">Planning</span>
+                            </td>
+                            <td class="px-8 py-5 text-right">
+                                <button class="text-primary font-bold hover:underline text-body-md transition-all" onclick="window.location.href='Event-detail&optimization.html?id=${e.id}'">View Details</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+
+                // Populate upcoming deadlines from events sorted by nearest future date
+                const now = new Date();
+                const upcoming = events
+                    .filter(e => new Date(e.event_date) > now)
+                    .sort((a, b) => new Date(a.event_date) - new Date(b.event_date))
+                    .slice(0, 4);
+                const deadlinesContainer = document.getElementById('upcoming-deadlines');
+                if (deadlinesContainer && upcoming.length > 0) {
+                    deadlinesContainer.innerHTML = upcoming.map(e => {
+                        const d = new Date(e.event_date);
+                        const month = d.toLocaleString('en', { month: 'short' }).toUpperCase();
+                        const day = d.getDate();
+                        return `
+                            <div class="flex items-center gap-4 p-4 rounded-lg bg-surface/40 border border-outline-variant/10">
+                                <div class="flex flex-col items-center justify-center bg-primary text-white p-3 rounded-lg min-w-[60px]">
+                                    <span class="text-label-caps font-label-caps">${month}</span>
+                                    <span class="text-headline-sm font-headline-sm">${day}</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-on-surface">${e.name}</p>
+                                    <p class="text-on-surface-variant text-body-md">${e.event_type} • ${formatCurrency(e.total_budget)}</p>
+                                </div>
+                                <span class="ml-auto material-symbols-outlined text-outline">chevron_right</span>
+                            </div>
+                        `;
+                    }).join('');
+                } else if (deadlinesContainer) {
+                    deadlinesContainer.innerHTML = '<p class="text-on-surface-variant text-body-md text-center py-8">No upcoming events</p>';
+                }
+            }
+
+            if (vendors.length > 0) {
+                const statCards = document.querySelectorAll('.glass-card .text-headline-sm');
+                if (statCards[2]) statCards[2].textContent = vendors.length;
+            }
+
+            if (analytics.optimization_savings_summary) {
+                const statCards = document.querySelectorAll('.glass-card .text-headline-sm');
+                if (statCards[1]) {
+                    const avg = analytics.optimization_savings_summary.avg_savings_per_run || 0;
+                    statCards[1].textContent = avg.toFixed(1) + '%';
+                }
+                const insightText = document.getElementById('optimization-insight-text');
+                if (insightText) {
+                    const totalRuns = analytics.optimization_savings_summary.total_optimization_runs || 0;
+                    const totalSavings = analytics.optimization_savings_summary.total_savings_realized || 0;
+                    if (totalRuns > 0) {
+                        insightText.textContent = `Across ${totalRuns} optimization run${totalRuns !== 1 ? 's' : ''}, we've identified a total potential saving of ${formatCurrency(totalSavings)}.`;
+                    } else {
+                        insightText.textContent = 'Run an optimization on any event to see savings insights here.';
+                    }
+                }
+            }
+
+            if (analytics.cost_trends_by_type && analytics.cost_trends_by_type.length > 0) {
+                const container = document.getElementById('cost-distribution-rows');
+                if (container) {
+                    const maxBudget = Math.max(...analytics.cost_trends_by_type.map(t => t.avg_budget));
+                    container.innerHTML = analytics.cost_trends_by_type.map(t => {
+                        const pct = maxBudget > 0 ? (t.avg_actual_cost / maxBudget) * 100 : 0;
+                        return `
+                            <div class="space-y-2">
+                                <div class="flex justify-between font-bold text-on-surface">
+                                    <span>${t.event_type}</span>
+                                    <span>${formatCurrency(t.avg_budget)}</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-outline -mt-1 mb-1">
+                                    <span>Avg actual: ${formatCurrency(t.avg_actual_cost)}</span>
+                                    <span>${t.event_count} event${t.event_count !== 1 ? 's' : ''}</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: ${Math.min(pct, 100)}%;"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+        loadDashboard();
+    </script>
+</body></html>

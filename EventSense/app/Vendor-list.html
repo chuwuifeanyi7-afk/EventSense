@@ -1,0 +1,333 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vendors Directory - EventSense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bcc9c8;
+            border-radius: 10px;
+        }
+        
+        .active-nav-indicator {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #006767;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#dadff3",
+                        "tertiary-container": "#cca72f",
+                        "on-surface-variant": "#3d4949",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "surface-dim": "#dbdad5",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-container-highest": "#e4e2dd",
+                        "surface-bright": "#fbf9f4",
+                        "secondary-fixed": "#dde2f6",
+                        "outline": "#6d7979",
+                        "on-primary-container": "#f3fffe",
+                        "primary-container": "#008282",
+                        "on-secondary-fixed-variant": "#414756",
+                        "secondary-fixed-dim": "#c1c6d9",
+                        "on-tertiary-container": "#4e3d00",
+                        "surface-container-high": "#eae8e3",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#6ad7d7",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#6ad7d7",
+                        "inverse-surface": "#30312e",
+                        "primary-fixed": "#88f4f3",
+                        "outline-variant": "#bcc9c8",
+                        "secondary": "#585e6f",
+                        "on-surface": "#1b1c19",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface": "#fbf9f4",
+                        "background": "#fbf9f4",
+                        "on-secondary-container": "#5d6273",
+                        "on-primary-fixed": "#002020",
+                        "surface-variant": "#e4e2dd",
+                        "surface-tint": "#006a6a",
+                        "surface-container": "#f0eee9",
+                        "inverse-on-surface": "#f2f1ec",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#735c00",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1b1c19",
+                        "on-secondary-fixed": "#151b29",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "primary": "#006767",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f5f3ee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "base-unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "currency-display": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        (function roleGuard() {
+            var token = localStorage.getItem('access_token');
+            if (token) {
+                try {
+                    var payload = JSON.parse(atob(token.split('.')[1]));
+                    if (payload.role !== 'planner') {
+                        window.location.href = payload.role === 'client' ? 'Client-Dashboard.html' : 'Vendor-Dashboard.html';
+                    }
+                } catch(e) {}
+            }
+        })();
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- SideNavBar (Authority Source Mapping) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim backdrop-blur-xl border-r border-outline-variant/10 shadow-sm flex flex-col py-base-unit z-50">
+<div class="px-gutter mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">celebration</span>
+</div>
+<div>
+<a href="/"><h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed leading-none">EventSense</h1></a>
+<p class="text-[10px] uppercase tracking-widest text-outline">Premium Event Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200" href="Dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<!-- Events -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200" href="Event-list.html">
+<span class="material-symbols-outlined">event</span>
+<span class="font-body-md">Events</span>
+</a>
+<!-- Vendors (ACTIVE) -->
+<a class="flex items-center gap-3 px-6 py-3 text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed bg-secondary-container/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-body-md">Vendors</span>
+</a>
+<!-- Budget Estimates -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200" href="Budget-Estimates.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md">Budget Estimates</span>
+</a>
+<!-- Analytics -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container/30 transition-colors duration-200" href="Analytics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container/30 rounded transition-colors duration-200" href="Profile.html">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a professional Nigerian event planner with a warm smile, wearing a sophisticated corporate attire. The background is a blurred high-end office with warm golden hour lighting, reinforcing a premium fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeJq59qPhfAyxUZiLgUTa_6_8F_nYJjEju5-A-RZ4sClXzA7b6EhOycwma6Qjjf4IXB5LUjwPUCKQA4DJ49LGa-jbEU7EaQIIlTmTEOYtqAs659yYBPAFcCWqPElDRdn-EO5LRxmUow3gN8j-bFsVAnRi_SmuaQbwXh6row2MHmGdY7XmyQb09zqjaqgJgGCHnDNO8_94FvlqAK7WSHX1VeFiPEB6hIfhphvY7gBAibA816qbHhZxsoCKeLgR4P4pup1TAjyXYykUv">
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Profile</p>
+</div>
+<span class="material-symbols-outlined text-sm">account_circle</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/5 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-2">
+<nav class="flex items-center text-sm gap-2 text-on-surface-variant">
+<a class="hover:text-primary" href="Dashboard.html">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-bold">Vendors</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-sm" placeholder="Search vendors..." type="text">
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-container-max mx-auto p-gutter">
+<!-- Header Section -->
+<div class="mb-10">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Vendors Directory</h2>
+<p class="text-on-surface-variant max-w-2xl">Connect with the finest event professionals across Nigeria. Curated excellence for your special celebrations.</p>
+</div>
+<!-- Top Filter Card -->
+<section class="glass-card p-6 rounded-lg mb-8 shadow-sm">
+<div class="flex flex-wrap items-center gap-6">
+<div class="flex-1 min-w-[200px]">
+<label class="font-label-caps text-label-caps text-outline mb-2 block">CATEGORY</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-md px-4 py-2.5 focus:border-primary focus:ring-0 text-on-surface font-semibold">
+<option>All Categories</option>
+<option>Decorators</option>
+<option>Light Engineers</option>
+<option>DJs</option>
+<option>Caterers</option>
+<option>MCs</option>
+<option>Security</option>
+<option>Ushers</option>
+<option>Drink Suppliers</option>
+<option>Event Centers</option>
+</select>
+</div>
+<div class="w-48">
+<label class="font-label-caps text-label-caps text-outline mb-2 block">PRICE RANGE</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-md px-4 py-2.5 focus:border-primary focus:ring-0 text-on-surface">
+<option>Any Price</option>
+<option>₦0 - ₦500k</option>
+<option>₦500k - ₦2m</option>
+<option>₦2m+</option>
+</select>
+</div>
+<div class="w-40">
+<label class="font-label-caps text-label-caps text-outline mb-2 block">RATING</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-md px-4 py-2.5 focus:border-primary focus:ring-0 text-on-surface">
+<option>Top Rated (4.5+)</option>
+<option>4.0+</option>
+<option>3.0+</option>
+</select>
+</div>
+<div class="self-end pb-0.5">
+<button class="bg-primary text-white h-[44px] px-8 rounded-full font-semibold hover:bg-primary-container transition-all flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                            Apply Filters
+                        </button>
+</div>
+</div>
+</section>
+<!-- Vendors List (Dynamic) -->
+<div id="vendor-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<div class="col-span-full text-center py-20 text-on-surface-variant">Loading vendors...</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Supressed on details/transactional as per rules, but showing for Directory Home) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">add</span>
+<span class="absolute right-20 bg-on-surface text-white px-4 py-2 rounded text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Add New Vendor</span>
+</button>
+<script>
+        document.addEventListener('DOMContentLoaded', loadVendors);
+
+        function loadVendors() {
+            apiFetch('/vendors')
+                .then(data => {
+                    const vendors = Array.isArray(data) ? data : (data.vendors || []);
+                    const grid = document.getElementById('vendor-grid');
+                    if (!vendors.length) {
+                        grid.innerHTML = '<div class="col-span-full text-center py-20 text-on-surface-variant">No vendors found.</div>';
+                        return;
+                    }
+                    grid.innerHTML = vendors.map(v => {
+                        const score = v.score != null ? Number(v.score).toFixed(1) : '—';
+                        const rating = v.rating_score != null ? Number(v.rating_score).toFixed(1) + '/5' : '—';
+                        return `
+                            <a href="Vendor-detail.html?id=${v.id}" class="glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-md transition-all group no-underline text-on-surface hover:translate-y-[-4px] block">
+                                <div class="h-48 bg-surface-container-high flex items-center justify-center text-outline text-sm">
+                                    ${v.name}
+                                </div>
+                                <div class="p-6 flex-1 flex flex-col">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h3 class="font-headline-sm text-headline-sm text-on-surface">${v.name}</h3>
+                                        </div>
+                                        <span class="bg-primary-fixed-dim/20 text-on-primary-fixed-variant px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">${v.category}</span>
+                                    </div>
+                                    <div class="mt-auto pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+                                        <div>
+                                            <span class="font-label-caps text-label-caps text-outline block">SCORE</span>
+                                            <span class="text-xl font-bold text-on-surface">${score}</span>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-sm text-on-surface-variant">${rating}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        `;
+                    }).join('');
+                })
+                .catch(() => {
+                    document.getElementById('vendor-grid').innerHTML = '<div class="col-span-full text-center py-20 text-error">Failed to load vendors.</div>';
+                });
+        }
+    </script>
+</body></html>

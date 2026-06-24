@@ -1,0 +1,301 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EventSense | Insight Moment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Shared Style Guidance Tokens & Conflict Resolution Protocol -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#414756",
+                    "secondary": "#585e6f",
+                    "on-tertiary-container": "#4e3d00",
+                    "error-container": "#ffdad6",
+                    "surface": "#fbf9f4",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "outline": "#6d7979",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#eae8e3",
+                    "surface-container": "#f0eee9",
+                    "on-surface": "#1b1c19",
+                    "inverse-on-surface": "#f2f1ec",
+                    "on-surface-variant": "#3d4949",
+                    "tertiary-container": "#cca72f",
+                    "surface-tint": "#006a6a",
+                    "primary-container": "#008282",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-error-container": "#93000a",
+                    "primary": "#006767",
+                    "secondary-fixed": "#dde2f6",
+                    "surface-container-low": "#f5f3ee",
+                    "outline-variant": "#bcc9c8",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5d6273",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#88f4f3",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fbf9f4",
+                    "on-primary-fixed": "#002020",
+                    "on-tertiary-fixed": "#241a00",
+                    "tertiary": "#735c00",
+                    "inverse-primary": "#6ad7d7",
+                    "primary-fixed-dim": "#6ad7d7",
+                    "background": "#fbf9f4",
+                    "secondary-container": "#dadff3",
+                    "surface-variant": "#e4e2dd",
+                    "inverse-surface": "#30312e",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1b1c19",
+                    "on-secondary-fixed": "#151b29",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-primary-container": "#f3fffe",
+                    "surface-dim": "#dbdad5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "currency-display": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "currency-display": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float 5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar Navigation Shell -->
+<nav class="bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl w-full sticky top-0 z-50 border-b border-outline-variant/10 shadow-sm">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<a href="/"><div class="font-display-lg text-display-lg tracking-tighter text-primary dark:text-primary-fixed">EventSense</div></a>
+<!-- Desktop Links -->
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">Events</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Vendors</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Pricing</a>
+<button class="ml-4 bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold hover:opacity-80 transition-opacity active:scale-95 duration-200">Launch app</button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Insight Moment Section -->
+<section class="relative min-h-[870px] flex items-center justify-center overflow-hidden py-16">
+<!-- Hero Background Imagery -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-transparent to-surface/40 z-10"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic, high-definition photograph of a vibrant Nigerian wedding celebration at golden hour. Guests are dressed in exquisite, colorful Aso-Ebi traditional attire, laughing and dancing in a luxury ballroom. The lighting is warm and natural, casting a soft glow over the textures of the rich fabrics and elegant decor. The mood is sophisticated, joyful, and premium, perfectly capturing the heartbeat of a high-end cultural event." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDiO1I9thLrzyr_o0jO9aROesXgeS_VDMNddgrcReReI9W1gXekkqCHZQnkohzlh3CXeOqaFvMzXBHjttxABjH4P3gfLWnoXD4Tjp9GVqhpXkGIaVFecT54zmFEWukhe7XB6nxjW_b1gq7LcdVSvW5X2NTv-G0vCqx0HADrZXM-v4Z1NLfBdff_GMQ45rJAI7OZEQQsCztHM3HF2o6fGHugePkzgT3HCGBDx1SpS8BSxW4ndrm3pTzmSKkLid0NhVgIJEztIFDCscbh&quot;);">
+</div>
+</div>
+<!-- Content Container -->
+<div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Textual Context (Optional but helpful for hierarchy) -->
+<div class="lg:col-span-5 text-left mb-12 lg:mb-0">
+<span class="font-label-caps text-label-caps text-primary tracking-[0.2em] mb-4 block">INTELLIGENT BUDGETING</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6">Effortless Control over <span class="text-primary">Celebration</span> Finances.</h1>
+<p class="font-body-lg text-body-lg max-w-md text-on-surface font-bold">Our AI engine analyzes historical benchmarks in the Nigerian event market to ensure every Naira of your budget works harder.</p>
+</div>
+<!-- Right Cards Stack -->
+<div class="lg:col-span-7 relative flex flex-col items-center justify-center min-h-[400px]">
+<!-- Main Savings Insight Card (Large Floating Glassmorphic) -->
+<div class="glass-card p-8 md:p-10 rounded-lg shadow-sm animate-float w-full max-w-[520px] relative z-20" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: &quot;FILL&quot; 1;">insights</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">INSIGHT MOMENT</span>
+</div>
+<div class="mb-8">
+<h2 class="font-currency-display text-currency-display text-primary flex items-center gap-2">
+<span class="text-3xl opacity-60">+</span>₦340,000
+                            </h2>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">Savings Identified</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+                                We found alternative premium drink vendors offering the same inventory with optimized logistics for your venue location.
+                            </p>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95 group">
+<span class="">View Optimization</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Secondary Budget Alert Card (Smaller) -->
+<div class="glass-card p-6 rounded-lg shadow-sm animate-float-delayed absolute -bottom-4 right-0 md:right-[-20px] max-w-[320px] z-30 border-l-4 border-error" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);">
+<div class="flex items-start gap-4">
+<div class="bg-error-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-on-error-container">warning</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-body-md mb-1">Budget Alert</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm leading-snug">
+                                    Catering exceeds historical average by <span class="text-error font-bold">22%</span>.
+                                </p>
+<div class="mt-3 flex items-center gap-2">
+<div class="flex-1 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[82%] h-full bg-error"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">OVER</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative elements for depth -->
+<div class="absolute -top-10 -left-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 right-0 w-48 h-48 bg-tertiary/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Stats Counter Section -->
+<section class="bg-surface-container-lowest py-20">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter text-center">
+<div class="p-8">
+<p class="font-label-caps text-label-caps text-secondary mb-2">MANAGED ASSETS</p>
+<div class="font-currency-display text-currency-display text-on-surface">₦4.2B+</div>
+<p class="font-body-md text-on-surface-variant mt-2">Annual Event Spend Optimization</p>
+</div>
+<div class="p-8 border-y md:border-y-0 md:border-x border-outline-variant/20">
+<p class="font-label-caps text-label-caps text-secondary mb-2">PRECISION RATE</p>
+<div class="font-currency-display text-currency-display text-on-surface">99.8%</div>
+<p class="font-body-md text-on-surface-variant mt-2">Vendor Contract Compliance</p>
+</div>
+<div class="p-8">
+<p class="font-label-caps text-label-caps text-secondary mb-2">TRUSTED BY</p>
+<div class="font-currency-display text-currency-display text-on-surface">500+</div>
+<p class="font-body-md text-on-surface-variant mt-2">Luxury Event Planners Nationwide</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-low w-full pt-16 pb-8 border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed mb-6">EventSense</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-8">
+                    Elevating the art of event management through Nigerian-first financial intelligence.
+                </p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-on-surface mb-2">Platform</h4>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all" href="#">Contact Us</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all" href="#">Book a Demo</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-on-surface mb-2">Legal</h4>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-16 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">© 2026 EventSense. A product of Marka Event Fulfillment.</p>
+<div class="flex gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">System Status: Optimal</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>
